@@ -1,7 +1,7 @@
 """Prueba rápida: abre index.html, recorre los menús y empieza la primera casa.
 Uso:  python3 tests/smoke.py        (necesita: pip install playwright && playwright install chromium)
 """
-import sys, pathlib, http.server, threading, functools
+import sys, os, pathlib, http.server, threading, functools
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent

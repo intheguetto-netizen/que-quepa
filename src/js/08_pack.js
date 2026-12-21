@@ -81,7 +81,7 @@ const PackScene={
     this.phase='done'; G.timing=false; $('packBar').hidden=true; $('helpBar').hidden=true; AU.sfx('good'); this.sel=null; Object.keys(this.drags).forEach(k=>this.drags[k]=null);
     const g=this.geo(); for(const B of g.bays) for(let i=0;i<3;i++) Parts.puff(B.x+Math.random()*B.W*g.cs,B.y+Math.random()*B.H*g.cs,6,pick(RAINBOW),1.5);
     const n=this.L.cells, u=this.used(), free=n-u;
-    if(free>0){ const B=this.L.bays[0]; await ask({title:t('q_allin'),sub:t('q_has',{w:B[0],h:B[1],n}),prompt:t('q_free',{u}),answer:free,options:makeOptions(free,[free+1,free+2,u,n,Math.max(1,free-1),free+B[0]]),good:`${n} − ${u} = ${free}`,hints:[t('h_free1'),`${n} − ${u} = ?`],draw:drawQTruck(this.L,this.P)}); }
+    if(free>0){ const B=this.L.bays[0]; await ask({kind:'free',title:t('q_allin'),sub:t('q_has',{w:B[0],h:B[1],n}),prompt:t('q_free',{u}),answer:free,options:makeOptions(free,[free+1,free+2,u,n,Math.max(1,free-1),free+B[0]]),good:`${n} − ${u} = ${free}`,hints:[t('h_free1'),`${n} − ${u} = ?`],draw:drawQTruck(this.L,this.P)}); }
     else toast(t('t_perfect'));
     this.phase='close'; netProgress('terminado'); },
   draw(){ const g=this.geo(), cs=g.cs, L=this.L, l=this.lay; ctx.drawImage(this.bg,0,0);

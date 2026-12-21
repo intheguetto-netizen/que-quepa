@@ -32,6 +32,7 @@
       <p class="cheer" data-i18n="login_help"></p>
       <div id="iniSlots" class="initials"></div>
       <p class="small" data-i18n="ini_help"></p>
+      <label class="clsrow" for="inCls"><span data-i18n="login_cls"></span><input id="inCls" class="inp clsinp" maxlength="4" autocomplete="off" spellcheck="false" placeholder="—"></label>
       <p id="loginInfo" class="cheer" style="min-height:1.3em;color:var(--leaf)"></p>
       <div class="row" style="justify-content:center"><button id="btnLoginBack" class="btn ghost" type="button" data-i18n="back"></button><button id="btnLoginGo" data-af class="btn green" type="button" data-i18n="continue"></button></div>
     </div>
@@ -43,7 +44,7 @@
   </section>
 
   <section id="scrLevels" class="screen" hidden>
-    <div class="hdr"><h2 data-i18n="levels_t"></h2><button id="btnLvBack" class="btn ghost sm" type="button" data-i18n="back"></button></div>
+    <div class="hdr"><h2 data-i18n="levels_t"></h2><div class="row"><button id="btnMyClass" class="btn blue sm" type="button" data-i18n="my_class"></button><button id="btnLvBack" class="btn ghost sm" type="button" data-i18n="back"></button></div></div>
     <div id="lvGrid" class="lvgrid"></div>
   </section>
 
@@ -77,6 +78,7 @@
   <section id="scrFame" class="screen" hidden>
     <div class="panel famep">
       <div class="hdr" style="width:auto"><h2 data-i18n="m_fame"></h2><div class="row"><button id="btnTeacher" class="btn blue sm" type="button" data-i18n="teacher"></button><button id="btnFameBack" class="btn ghost sm" type="button" data-i18n="back"></button></div></div>
+      <div id="fameTabs" class="tabs" hidden></div>
       <table class="fame"><thead><tr><th>#</th><th data-i18n="f_name"></th><th class="r" data-i18n="f_total"></th><th class="r" data-i18n="f_levels"></th><th class="r" data-i18n="f_stars"></th><th class="r" data-i18n="f_bestlv"></th></tr></thead><tbody id="fameBody"></tbody></table>
       <p id="fameRules" class="small" data-i18n="fame_rules"></p>
       <p id="fameNote" class="small"></p>
@@ -122,14 +124,21 @@
 
 
   <section id="scrTeacher" class="modal" hidden>
-    <div class="panel famep" style="max-height:92%;overflow:auto">
+    <div class="panel famep tpanel">
       <div class="hdr" style="width:auto"><h2 data-i18n="teacher_t"></h2><button id="btnTeacherClose" class="btn ghost sm" type="button" data-i18n="close"></button></div>
-      <form id="teacherLogin" class="row" autocomplete="off"><label for="inPass" class="small" data-i18n="pass"></label><input id="inPass" class="inp" type="password" inputmode="numeric" style="width:18cqw"><button id="btnPass" class="btn green sm" type="submit" data-i18n="enter"></button><span id="passMsg" class="small"></span></form>
-      <div id="teacherPanel" hidden style="display:grid;gap:1cqw">
-        <p class="small" data-i18n="teacher_help"></p>
-        <div class="row"><button id="btnUnlockAll" class="btn pink sm" type="button"></button></div>
-        <table class="fame"><thead><tr><th data-i18n="f_name"></th><th class="r" data-i18n="f_total"></th><th class="r" data-i18n="f_levels"></th><th></th></tr></thead><tbody id="teacherBody"></tbody></table>
-      </div>
+      <div id="tBody" class="tbody"></div>
+    </div>
+  </section>
+
+  <section id="scrClass" class="modal" hidden>
+    <div class="panel res clsp">
+      <h2 data-i18n="my_class"></h2>
+      <p class="cheer"><b id="clsWho" class="whoini"></b> <span id="clsCur"></span></p>
+      <form id="clsJoin" class="row" style="justify-content:center" autocomplete="off"><label for="inClsCode" class="small" data-i18n="cls_code_lab"></label><input id="inClsCode" class="inp clsinp" maxlength="4" spellcheck="false"><button class="btn green sm" type="submit" data-i18n="cls_join"></button></form>
+      <div class="row" style="justify-content:center"><button id="btnClsSend" class="btn" type="button" data-i18n="cls_send"></button><button id="btnClsLoad" class="btn ghost sm" type="button" data-i18n="cls_load"></button><input id="clsFile" type="file" accept=".json,application/json" hidden></div>
+      <p class="small" data-i18n="cls_send_help"></p>
+      <p id="clsMsg" class="cheer" style="min-height:1.3em"></p>
+      <button id="btnClassClose" class="btn ghost sm" type="button" data-i18n="close"></button>
     </div>
   </section>
 

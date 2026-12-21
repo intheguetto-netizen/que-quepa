@@ -2,7 +2,9 @@
    ONLINE (carrera) + entrada + bucle principal
    ===================================================================== */
 const Net={room:null,ready:false,named:null,role:null,code:null,nick:'',peers:[],lastStart:0,ph:'sala'};
-(async()=>{ try{ Net.room=window.claude&&window.claude.use?await window.claude.use('room'):null; }catch(e){ Net.room=null; } Net.ready=true; lobbyStatus(); })();
+(async()=>{ try{ Net.room=window.claude&&window.claude.use?await window.claude.use('room'):null; }catch(e){ Net.room=null; } Net.ready=true; lobbyStatus(); applyOnline(); })();
+/* fuera de claude.ai (p. ej. GitHub Pages) no hay carrera online: se oculta el botón y el pie explica dónde se guarda el progreso */
+function applyOnline(){ const off=Net.ready&&!Net.room; $('btnRace').hidden=off; $('btnFame').classList.toggle('wide',off); const f=document.querySelector('.foot'); if(f) f.dataset.i18n=off?'foot_web':'foot'; applyLang(); }
 Net.nick=lsGet('qq_nick','');
 function rival(){ return Net.peers.find(p=>!p.sameTab&&p.kind==='viewer'&&p.presence&&p.presence.nick!=null)||null; }
 const cleanName=s=>String(s||'').replace(/[^\p{L}\p{N} _.-]/gu,'').slice(0,12)||'Rival';
@@ -57,6 +59,7 @@ window.addEventListener('keydown',e=>{
   if(activeLayer()===$('scrLogin')&&tag!=='INPUT'){ if(loginKey(e)) return; }
   if(e.key==='Escape'){ e.preventDefault();
     if(!$('scrTeacher').hidden){ closeTeacher(); return; }
+    if(!$('scrClass').hidden){ closeClass(); return; }
     if(!$('scrCtrls').hidden){ $('scrCtrls').hidden=true; focusFirst('scrPause'); return; }
     if(canPause()&&!QA){ togglePause(); return; }
     const L=activeLayer(); if(L&&ESC_BACK[L.id]&&$(ESC_BACK[L.id])) $(ESC_BACK[L.id]).click(); return; }
@@ -110,8 +113,14 @@ $('btnLoginGo').onclick=()=>loginGo();
 $('btnLoginBack').onclick=go(()=>showScreen('scrTitle'));
 $('btnTeacher').onclick=go(()=>openTeacher());
 $('btnTeacherClose').onclick=go(()=>closeTeacher());
-$('teacherLogin').addEventListener('submit',e=>{ e.preventDefault(); if($('inPass').value==='6565'){ teacherOk=true; AU.sfx('good'); openTeacher(); } else { $('passMsg').textContent=t('bad_pass'); AU.sfx('bad'); $('inPass').select(); } });
-$('btnUnlockAll').onclick=()=>{ G.unlockAll=!G.unlockAll; AU.sfx('click'); renderTeacher(); };
+$('btnMyClass').onclick=go(()=>openClass());
+$('btnClassClose').onclick=go(()=>closeClass());
+$('clsJoin').addEventListener('submit',e=>{ e.preventDefault(); joinClass(); });
+$('btnClsSend').onclick=()=>sendMine();
+$('btnClsLoad').onclick=()=>$('clsFile').click();
+$('clsFile').addEventListener('change',async()=>{ const f=[...$('clsFile').files]; $('clsFile').value=''; if(f.length) await loadMine(f); });
+for(const id of ['inCls','inClsCode']) $(id).addEventListener('input',e=>{ const v=normCls(e.target.value); if(e.target.value!==v) e.target.value=v; if(id==='inCls'&&$('loginInfo').style.color.includes('brick')) loginInfo(''); });
+$('inCls').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); loginGo(); } });
 $('btnMusic').onclick=()=>{ AU.init(); const on=AU.toggle(); $('btnMusic').classList.toggle('off',!on); $('btnMusic').blur(); };
 $('btnPause').onclick=()=>{ togglePause(true); };
 $('btnResume').onclick=go(()=>togglePause(false));

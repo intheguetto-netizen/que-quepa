@@ -70,6 +70,7 @@ h1,h2,h3,p{margin:0}
 .tag{font-size:2.1cqw; background:var(--edge); color:var(--ink); padding:.5cqw 1.6cqw; letter-spacing:.08em; margin-top:.8cqw}
 .menu{display:grid; grid-template-columns:1fr 1fr; gap:1.2cqw; margin-top:1cqw; width:56cqw}
 .menu .btn{width:100%}
+.menu .btn.wide{grid-column:1/-1}
 .how{font-size:1.65cqw; color:var(--ink); background:rgba(15,10,20,.78); padding:.6cqw 1.4cqw; max-width:62cqw; text-align:center; line-height:1.35}
 .lang{position:absolute; top:1.2cqw; right:1.2cqw; display:flex; gap:.6cqw; z-index:5}
 .lang button{font-family:var(--font); font-weight:700; font-size:1.8cqw; background:var(--panel); color:var(--dim); border:.35cqw solid var(--edge); padding:.3cqw 1cqw; cursor:pointer}
@@ -194,6 +195,27 @@ h1,h2,h3,p{margin:0}
 #countdown{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:22cqw; font-weight:700; color:var(--sun); z-index:9; pointer-events:none;
   text-shadow:.8cqw 0 var(--edge), -.8cqw 0 var(--edge), 0 .8cqw var(--edge), 0 -.8cqw var(--edge), 0 2cqw var(--brick-d)}
 @media (prefers-reduced-motion: reduce){ .logo{animation:none} .btn.opt2.bad{animation:none} .slot.on .ch{animation:none} }
+/* ---- clases y maestros ---- */
+.clsrow{display:flex; gap:1cqw; align-items:center; justify-content:center; font-size:1.8cqw; color:var(--dim)}
+.clsinp{width:13cqw; text-transform:uppercase; letter-spacing:.3em; text-align:center; font-weight:700; color:var(--sun)}
+.clstag{font-size:1.3cqw; color:var(--dim); letter-spacing:.05em; margin-left:.8cqw; font-weight:400}
+.whoini{color:var(--sun); letter-spacing:.2em}
+.clsp{min-width:60cqw}
+.tpanel{width:86cqw; max-height:92%; overflow:auto}
+.tbody{display:grid; gap:1cqw}
+.tbody h3{font-size:2.2cqw; color:var(--sky-l); margin-top:.6cqw}
+.tform{display:grid; grid-template-columns:1fr auto; gap:.8cqw 1.2cqw; align-items:end}
+.tform .btn{align-self:end}
+.tfield{display:grid; gap:.3cqw; font-size:1.6cqw; color:var(--dim); grid-column:1}
+.tbar{justify-content:space-between; font-size:2.1cqw; color:var(--sun)}
+.tmsg{font-size:1.8cqw; color:var(--leaf); background:var(--edge); padding:.5cqw 1cqw}
+.tmsg.bad{color:#ffb4a8}
+.fame.tt{font-size:1.7cqw}
+.fame td.code{color:var(--sun); font-weight:700; letter-spacing:.25em; font-size:2.2cqw}
+select.inp{font-size:1.8cqw; padding:.3cqw .8cqw}
+.tbody form.row{flex-wrap:nowrap}
+.tbody form.row .inp{flex:1; width:auto; min-width:0}
+.tbody .row select.inp{flex:0 0 22cqw; width:22cqw}
 </style>
 <div id="stage">
   <canvas id="cv" width="480" height="288" aria-label="¡Que Quepa!"></canvas>
@@ -229,6 +251,7 @@ h1,h2,h3,p{margin:0}
       <p class="cheer" data-i18n="login_help"></p>
       <div id="iniSlots" class="initials"></div>
       <p class="small" data-i18n="ini_help"></p>
+      <label class="clsrow" for="inCls"><span data-i18n="login_cls"></span><input id="inCls" class="inp clsinp" maxlength="4" autocomplete="off" spellcheck="false" placeholder="—"></label>
       <p id="loginInfo" class="cheer" style="min-height:1.3em;color:var(--leaf)"></p>
       <div class="row" style="justify-content:center"><button id="btnLoginBack" class="btn ghost" type="button" data-i18n="back"></button><button id="btnLoginGo" data-af class="btn green" type="button" data-i18n="continue"></button></div>
     </div>
@@ -240,7 +263,7 @@ h1,h2,h3,p{margin:0}
   </section>
 
   <section id="scrLevels" class="screen" hidden>
-    <div class="hdr"><h2 data-i18n="levels_t"></h2><button id="btnLvBack" class="btn ghost sm" type="button" data-i18n="back"></button></div>
+    <div class="hdr"><h2 data-i18n="levels_t"></h2><div class="row"><button id="btnMyClass" class="btn blue sm" type="button" data-i18n="my_class"></button><button id="btnLvBack" class="btn ghost sm" type="button" data-i18n="back"></button></div></div>
     <div id="lvGrid" class="lvgrid"></div>
   </section>
 
@@ -274,6 +297,7 @@ h1,h2,h3,p{margin:0}
   <section id="scrFame" class="screen" hidden>
     <div class="panel famep">
       <div class="hdr" style="width:auto"><h2 data-i18n="m_fame"></h2><div class="row"><button id="btnTeacher" class="btn blue sm" type="button" data-i18n="teacher"></button><button id="btnFameBack" class="btn ghost sm" type="button" data-i18n="back"></button></div></div>
+      <div id="fameTabs" class="tabs" hidden></div>
       <table class="fame"><thead><tr><th>#</th><th data-i18n="f_name"></th><th class="r" data-i18n="f_total"></th><th class="r" data-i18n="f_levels"></th><th class="r" data-i18n="f_stars"></th><th class="r" data-i18n="f_bestlv"></th></tr></thead><tbody id="fameBody"></tbody></table>
       <p id="fameRules" class="small" data-i18n="fame_rules"></p>
       <p id="fameNote" class="small"></p>
@@ -319,14 +343,21 @@ h1,h2,h3,p{margin:0}
 
 
   <section id="scrTeacher" class="modal" hidden>
-    <div class="panel famep" style="max-height:92%;overflow:auto">
+    <div class="panel famep tpanel">
       <div class="hdr" style="width:auto"><h2 data-i18n="teacher_t"></h2><button id="btnTeacherClose" class="btn ghost sm" type="button" data-i18n="close"></button></div>
-      <form id="teacherLogin" class="row" autocomplete="off"><label for="inPass" class="small" data-i18n="pass"></label><input id="inPass" class="inp" type="password" inputmode="numeric" style="width:18cqw"><button id="btnPass" class="btn green sm" type="submit" data-i18n="enter"></button><span id="passMsg" class="small"></span></form>
-      <div id="teacherPanel" hidden style="display:grid;gap:1cqw">
-        <p class="small" data-i18n="teacher_help"></p>
-        <div class="row"><button id="btnUnlockAll" class="btn pink sm" type="button"></button></div>
-        <table class="fame"><thead><tr><th data-i18n="f_name"></th><th class="r" data-i18n="f_total"></th><th class="r" data-i18n="f_levels"></th><th></th></tr></thead><tbody id="teacherBody"></tbody></table>
-      </div>
+      <div id="tBody" class="tbody"></div>
+    </div>
+  </section>
+
+  <section id="scrClass" class="modal" hidden>
+    <div class="panel res clsp">
+      <h2 data-i18n="my_class"></h2>
+      <p class="cheer"><b id="clsWho" class="whoini"></b> <span id="clsCur"></span></p>
+      <form id="clsJoin" class="row" style="justify-content:center" autocomplete="off"><label for="inClsCode" class="small" data-i18n="cls_code_lab"></label><input id="inClsCode" class="inp clsinp" maxlength="4" spellcheck="false"><button class="btn green sm" type="submit" data-i18n="cls_join"></button></form>
+      <div class="row" style="justify-content:center"><button id="btnClsSend" class="btn" type="button" data-i18n="cls_send"></button><button id="btnClsLoad" class="btn ghost sm" type="button" data-i18n="cls_load"></button><input id="clsFile" type="file" accept=".json,application/json" hidden></div>
+      <p class="small" data-i18n="cls_send_help"></p>
+      <p id="clsMsg" class="cheer" style="min-height:1.3em"></p>
+      <button id="btnClassClose" class="btn ghost sm" type="button" data-i18n="close"></button>
     </div>
   </section>
 
@@ -469,8 +500,37 @@ const S={
   locked:['🔒 Completa 3 casas del nivel {n}','🔒 Finish 3 houses of level {n}'], houses_info:['Casas hechas: {d}/10 · hacen falta 3 para abrir el siguiente nivel','Houses done: {d}/10 · finish 3 to open the next level'],
   houses_info_ok:['Casas hechas: {d}/10 · ¡siguiente nivel abierto!','Houses done: {d}/10 · next level open!'],
   unlocked:['¡Nivel {n} desbloqueado!','Level {n} unlocked!'], next_house:['Otra casa','Another house'], next_level:['Siguiente nivel','Next level'],
+  foot_web:['Toca o haz clic para jugar · Esc = pausa · Tu progreso se guarda en este navegador','Tap or click to play · Esc = pause · Your progress is saved in this browser'],
+  autosaved_cls:['Guardado para {ini}: {total} puntos · puesto #{r} en tu clase','Saved for {ini}: {total} points · #{r} in your class'],
+  save_fail:['No se ha podido guardar en este navegador (¿modo incógnito o sin espacio?)','Could not save in this browser (private mode or out of space?)'],
+  login_cls:['Código de clase (si tienes)','Class code (if you have one)'], cls_bad:['El código de clase tiene 4 letras.','The class code has 4 letters.'],
+  my_class:['Mi clase','My class'], cls_none:['todavía no está en ninguna clase.','is not in a class yet.'], cls_in:['está en la clase {c}.','is in class {c}.'],
+  cls_code_lab:['Código de clase:','Class code:'], cls_join:['Unirme','Join'], cls_joined:['¡Listo! Ahora estás en la clase {c}.','Done! You are now in class {c}.'],
+  cls_send:['Entregar mi progreso','Hand in my progress'], cls_send_help:['Se descarga un archivo con tu progreso: súbelo a la tarea de Google Classroom que te diga tu maestro. Con «Cargar» recuperas tu progreso en otro ordenador.','A file with your progress downloads: upload it to the Google Classroom assignment your teacher tells you. Use «Load» to bring your progress to another computer.'],
+  cls_load:['Cargar','Load'], cls_sent:['Archivo descargado. ¡Ahora entrégalo en Classroom!','File downloaded. Now hand it in on Classroom!'],
+  cls_loaded:['Progreso cargado.','Progress loaded.'], cls_loaded_other:['Archivo cargado, pero es de otro jugador o de otra clase.','File loaded, but it belongs to another player or class.'],
+  file_bad:['Ese archivo no es de ¡Que Quepa!.','That is not a Make It Fit! file.'], file_tamper:['Ese archivo se ha cambiado a mano y no se puede cargar.','That file was edited by hand and cannot be loaded.'],
+  fame_cls:['Clase {c}','Class {c}'], fame_all:['Todos','Everyone'], fame_nocls:['Sin clase','No class'],
+  t_login_note:['Elige tu cuenta y escribe tu contraseña.','Choose your account and type your password.'], t_none:['En este ordenador todavía no hay cuentas de maestro.','There are no teacher accounts on this computer yet.'],
+  t_who:['Cuenta','Account'], t_pw:['Contraseña','Password'], t_pw2:['Repite la contraseña','Repeat the password'], t_name:['Tu nombre','Your name'],
+  t_new:['Crear cuenta de maestro','Create teacher account'], t_forgot:['He olvidado la contraseña','I forgot my password'], t_forgot_note:['Elige tu cuenta y escribe una contraseña nueva.','Choose your account and type a new password.'],
+  t_adult:['Para seguir, resuelve: {q} =','To continue, solve: {q} ='], t_adult_bad:['No es correcto. Inténtalo otra vez.','Not correct. Try again.'],
+  t_pw_short:['La contraseña necesita al menos 4 caracteres.','The password needs at least 4 characters.'], t_pw_diff:['Las contraseñas no coinciden.','The passwords don\'t match.'],
+  t_create:['Crear cuenta','Create account'], t_save:['Guardar','Save'], t_welcome:['¡Bienvenido/a, {n}! Crea tu primera clase.','Welcome, {n}! Create your first class.'], t_pw_reset:['Contraseña cambiada. Ya puedes entrar.','Password changed. You can log in now.'],
+  t_no_crypto:['Este navegador no puede guardar contraseñas de forma segura. Ábrelo en Chrome.','This browser cannot store passwords safely. Open it in Chrome.'],
+  t_hello:['Hola, {n}','Hi, {n}'], t_admin:['Administración','Administration'], t_logout:['Cerrar sesión','Log out'],
+  t_help:['1. Crea una clase y da a tus alumnos su código de 4 letras. 2. Cada alumno entra con sus 3 letras y ese código; al terminar, en «Mi clase» pulsa «Entregar mi progreso» y sube el archivo a Google Classroom. 3. Descarga esos archivos y cárgalos aquí (puedes elegir varios a la vez).','1. Create a class and give your students its 4-letter code. 2. Each student logs in with their 3 letters and that code; afterwards, in «My class» they press «Hand in my progress» and upload the file to Google Classroom. 3. Download those files and load them here (you can pick several at once).'],
+  t_classes:['Mis clases','My classes'], t_allclasses:['Todas las clases','All classes'], t_cls_name:['Clase','Class'], t_cls_ph:['Nombre de la clase (p. ej. 4.º B)','Class name (e.g. Room 12)'], t_cls_new:['Crear clase','Create class'],
+  t_cls_code:['Código','Code'], t_cls_n:['Alumnos','Students'], t_cls_owner:['Maestro','Teacher'], t_cls_made:['Clase «{n}» creada. Código: {c}','Class «{n}» created. Code: {c}'], t_cls_gone:['Clase {c} borrada (sus alumnos no se borran).','Class {c} deleted (its students are kept).'],
+  t_no_cls:['Todavía no tienes clases. Crea una abajo.','You have no classes yet. Create one below.'], t_no_cls_adm:['No hay clases en este ordenador.','There are no classes on this computer.'],
+  t_students:['Alumnos','Students'], t_filter_all:['Todas','All'], t_load:['Cargar archivos de alumnos','Load student files'], t_csv:['Descargar CSV','Download CSV'], t_backup:['Copia de seguridad','Backup'],
+  t_loaded:['Alumnos cargados: {n}.','Students loaded: {n}.'], t_tamper_n:['Archivos cambiados a mano (no se cargan): {n}.','Hand-edited files (not loaded): {n}.'], t_bad_n:['Archivos que no son del juego: {n}.','Files that are not game files: {n}.'],
+  t_no_students:['Todavía no hay alumnos aquí. Carga sus archivos.','No students here yet. Load their files.'],
+  t_area:['Área ✓','Area ✓'], t_shape:['L y T ✓','L & T ✓'], t_truck:['Camión ✓','Truck ✓'], t_free:['Libres ✓','Free ✓'], t_last:['Último día','Last played'], t_games:['Partidas','Games'], t_minutes:['Minutos','Minutes'],
+  t_pct_note:['✓ = preguntas acertadas a la primera: área de rectángulos, formas en L y T y capacidad del camión.','✓ = questions right first time: rectangle area, L and T shapes, and truck capacity.'],
+  t_teachers:['Cuentas de maestro','Teacher accounts'], t_teacher_gone:['Cuenta de {n} borrada.','{n}\'s account deleted.'],
   autosaved:['Guardado para {ini}: {total} puntos · puesto #{r}','Saved for {ini}: {total} points · rank #{r}'],
-  teacher:['Maestros','Teachers'], teacher_t:['Editor del Salón de la fama','Hall of Fame editor'], close:['Cerrar','Close'], pass:['Contraseña','Password'], enter:['Entrar','Enter'],
+  teacher:['Maestros','Teachers'], teacher_t:['Panel de maestros','Teacher panel'], close:['Cerrar','Close'], pass:['Contraseña','Password'], enter:['Entrar','Enter'],
   bad_pass:['Contraseña incorrecta','Wrong password'], teacher_help:['Borra cualquier nombre que no sea adecuado. Al borrarlo también se borra su progreso.','Delete any name that isn\'t appropriate. Deleting it also deletes that player\'s progress.'],
   del:['Borrar','Delete'], del_sure:['¿Seguro? Pulsa otra vez','Sure? Press again'], deleted:['{ini} borrado','{ini} deleted'],
   unlock_all_on:['Todos los niveles abiertos (esta sesión): sí','All levels open (this session): yes'], unlock_all_off:['Abrir todos los niveles para probar (esta sesión)','Open all levels for testing (this session)'],
@@ -1813,7 +1873,7 @@ const PackScene={
     this.phase='done'; G.timing=false; $('packBar').hidden=true; $('helpBar').hidden=true; AU.sfx('good'); this.sel=null; Object.keys(this.drags).forEach(k=>this.drags[k]=null);
     const g=this.geo(); for(const B of g.bays) for(let i=0;i<3;i++) Parts.puff(B.x+Math.random()*B.W*g.cs,B.y+Math.random()*B.H*g.cs,6,pick(RAINBOW),1.5);
     const n=this.L.cells, u=this.used(), free=n-u;
-    if(free>0){ const B=this.L.bays[0]; await ask({title:t('q_allin'),sub:t('q_has',{w:B[0],h:B[1],n}),prompt:t('q_free',{u}),answer:free,options:makeOptions(free,[free+1,free+2,u,n,Math.max(1,free-1),free+B[0]]),good:`${n} − ${u} = ${free}`,hints:[t('h_free1'),`${n} − ${u} = ?`],draw:drawQTruck(this.L,this.P)}); }
+    if(free>0){ const B=this.L.bays[0]; await ask({kind:'free',title:t('q_allin'),sub:t('q_has',{w:B[0],h:B[1],n}),prompt:t('q_free',{u}),answer:free,options:makeOptions(free,[free+1,free+2,u,n,Math.max(1,free-1),free+B[0]]),good:`${n} − ${u} = ${free}`,hints:[t('h_free1'),`${n} − ${u} = ?`],draw:drawQTruck(this.L,this.P)}); }
     else toast(t('t_perfect'));
     this.phase='close'; netProgress('terminado'); },
   draw(){ const g=this.geo(), cs=g.cs, L=this.L, l=this.lay; ctx.drawImage(this.bg,0,0);
@@ -1879,7 +1939,7 @@ function askNow(cfg){ return new Promise(res=>{
   const opts=$('qOpts'); opts.innerHTML=''; let wrong=0, done=false; QA={cfg,hint:0}; drawQ();
   cfg.options.forEach((v,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='btn opt2'; b.textContent=v; b.id='qopt'+i;
     b.onclick=()=>{ if(done||b.disabled) return;
-      if(v===cfg.answer){ done=true; b.classList.add('good'); AU.sfx('good'); $('qFeedback').textContent=cfg.good; QA.hint=Math.max(QA.hint,1); drawQ();
+      if(v===cfg.answer){ done=true; qStat(cfg.kind,wrong===0); b.classList.add('good'); AU.sfx('good'); $('qFeedback').textContent=cfg.good; QA.hint=Math.max(QA.hint,1); drawQ();
         setTimeout(()=>{ $('scrQuestion').hidden=true; G.modal=false; QA=null; res(wrong); },950); }
       else { wrong++; G.err++; b.classList.add('bad'); b.disabled=true; AU.sfx('bad'); QA.hint=Math.min(2,QA.hint+1); $('qHint').textContent=cfg.hints[QA.hint-1]||''; drawQ(); netProgress(); } };
     opts.appendChild(b); });
@@ -1911,17 +1971,17 @@ function itemNote(it){ const a=[]; if(it.rare) a.push(t('q_rare',{r:tn(it.rare)}
 function askArea(it){ const n=it.area, note=itemNote(it), noteFrag=!!it.fragile;
   if(!it.shaped){ const w=it.w, h=it.h; if(n<=2&&!note){ toast(t('t_cells',{name:tn(it.name),w,h,n,c:t('cells')}),1800); return Promise.resolve(true); }
     const fil=h===1?t('fila'):t('filas');
-    return ask({title:tn(it.name),sub:t('q_size',{w,h}),note,noteFrag,prompt:t('q_cells'),answer:n,options:areaOptions(w,h),good:t('q_good',{w,h,n}),
+    return ask({kind:'area',title:tn(it.name),sub:t('q_size',{w,h}),note,noteFrag,prompt:t('q_cells'),answer:n,options:areaOptions(w,h),good:t('q_good',{w,h,n}),
       hints:[t('h_rows1',{h,fil}),t('h_rows2',{h,fil,w,sum:Array(h).fill(w).join(' + ')})],draw:drawQFurn(it)}).then(()=>true); }
   const parts=it.parts, sum=parts.map(r=>r.w*r.h).join(' + '), ptxt=parts.map(r=>`${r.w} × ${r.h} = ${r.w*r.h}`).join(' · ');
-  return ask({title:tn(it.name),sub:t('q_shape',{s:it.shapeType}),note,noteFrag,prompt:t('q_cells'),answer:n,
+  return ask({kind:'shape',title:tn(it.name),sub:t('q_shape',{s:it.shapeType}),note,noteFrag,prompt:t('q_cells'),answer:n,
     options:makeOptions(n,[it.w*it.h,n+parts[1].w,n-parts[1].w,n+2,n-2,parts[0].w*parts[0].h,it.w+it.h]),good:t('q_goodsh',{sum,n}),
     hints:[t('h_sh1'),t('h_sh2',{parts:ptxt,sum:sum+' = ?'})],draw:drawQFurn(it)}).then(()=>true); }
 function askTruck(L){ const n=L.cells;
-  if(L.bays.length===1){ const [W,H]=L.bays[0]; return ask({title:tn(L.vn),sub:t('q_box',{w:W,h:H}),prompt:t('q_truck'),answer:n,options:areaOptions(W,H),good:t('q_truckgood',{eq:`${W} × ${H} = ${n}`}),
+  if(L.bays.length===1){ const [W,H]=L.bays[0]; return ask({kind:'truck',title:tn(L.vn),sub:t('q_box',{w:W,h:H}),prompt:t('q_truck'),answer:n,options:areaOptions(W,H),good:t('q_truckgood',{eq:`${W} × ${H} = ${n}`}),
       hints:[t('h_rows1',{h:H,fil:t('filas')}),t('h_rows2',{h:H,fil:t('filas'),w:W,sum:Array(H).fill(W).join(' + ')})],draw:drawQTruck(L,null)}); }
   const [a,b]=L.bays, x=a[0]*a[1], y=b[0]*b[1], as=`${a[0]} × ${a[1]}`, bs=`${b[0]} × ${b[1]}`;
-  return ask({title:tn(L.vn),sub:t('q_box2',{a:as,b:bs}),prompt:t('q_truck'),answer:n,options:makeOptions(n,[x,y,n-8,n+8,a[0]+a[1]+b[0]+b[1],x*2,n+10]),good:t('q_truckgood',{eq:`${x} + ${y} = ${n}`}),
+  return ask({kind:'truck',title:tn(L.vn),sub:t('q_box2',{a:as,b:bs}),prompt:t('q_truck'),answer:n,options:makeOptions(n,[x,y,n-8,n+8,a[0]+a[1]+b[0]+b[1],x*2,n+10]),good:t('q_truckgood',{eq:`${x} + ${y} = ${n}`}),
     hints:[t('h_t2',{a:as,b:bs,x,y}),t('h_t3',{x,y})],draw:drawQTruck(L,null)}); }
 
 /* ---------- escena de título ---------- */
@@ -1984,7 +2044,7 @@ function openHouses(li){ houseLevel=li; showScreen('scrHouses'); $('housesTitle'
     b.onclick=()=>{ AU.init(); AU.sfx('click'); fadeTo(()=>startLevel(li,k)); }; grid.appendChild(b); } focusFirst('scrHouses'); }
 
 /* ---------- flujo ---------- */
-function startLevel(li,k,seed,race){ G.race=!!race; G.err=0; G.broken=0; G.time=0; G.timing=false; Parts.clear(); Bub.clear(); G.paused=false; $('scrPause').hidden=true;
+function startLevel(li,k,seed,race){ G.race=!!race; G.qs={}; G.err=0; G.broken=0; G.time=0; G.timing=false; Parts.clear(); Bub.clear(); G.paused=false; $('scrPause').hidden=true;
   G.lvl=buildLevel(li,k,seed==null?Math.floor(Math.random()*1e9):seed);
   showScreen(null); $('scrResults').hidden=true; setScene('house'); }
 const stars=err=>err===0?3:err<=2?2:1;
@@ -2001,8 +2061,9 @@ function showResults(){ const lv=G.lvl, st=stars(G.err), score=scoreOf(lv,G.time
   $('scrResults').hidden=false; $('hud').hidden=true; $('helpBar').hidden=true;
   G.lastScore={score,lv:lv.li,stars:st,time:Math.round(G.time),err:G.err,house:lv.k,mode:G.mode};
   AU.sfx('cheer'); focusFirst('scrResults');
-  if(G.player){ const ini=G.player.ini, before=levelOpen(lv.li+1);
-    FAME.save(ini,lv.li,lv.k,score,st,G.mode).then(out=>{ G.player.rec=out.rec; fameMine=ini; const r=FAME.rankOf(ini)||1; toast(t('autosaved',{ini,total:out.rec.total,r}),4200);
+  if(G.player){ const before=levelOpen(lv.li+1);
+    FAME.save(G.player.rec,lv.li,lv.k,score,st,G.mode,G.qs,G.broken,G.time).then(out=>{ G.player.rec=out.rec; fameMine=out.rec.id; const r=FAME.rankOf(out.rec)||1;
+      toast(out.ok?t(out.rec.cls?'autosaved_cls':'autosaved',{ini:out.rec.ini,total:out.rec.total,r}):t('save_fail'),4200);
       if(!before&&lv.li+1<LEVELS.length&&levelOpen(lv.li+1)){ setTimeout(()=>{ toast(t('unlocked',{n:lv.li+2}),4000); AU.sfx('sparkle'); },1800); }
       $('btnNext').textContent=(lv.li+1<LEVELS.length&&levelOpen(lv.li+1))?t('next_level'):t('next_house'); }); } }
 function drawTrophy(){ const c=$('trophy').getContext('2d'); c.clearRect(0,0,32,32); const g=C.gold, gd=C.goldD;
@@ -2021,54 +2082,71 @@ function openCtrls(){ const dl=$('ctrlList'); dl.innerHTML=''; const sec=(k)=>{ 
   row('c_tab','c_tabd'); sec('c_pack'); row('c_drag','c_dragd'); row('c_kb','c_kbd'); sec('c_any'); row('c_menu','c_menud'); row('c_esc','c_escd'); row('c_num','c_numd');
   $('scrCtrls').hidden=false; setTimeout(()=>$('btnCtrlsOk').focus(),30); }
 
-/* ---------- jugadores: 3 letras = progreso + récords. Salón de la fama GLOBAL ---------- */
-const FAME={db:null,players:[],tried:false,ready:null,
+/* ---------- jugadores: 3 letras + código de clase = progreso y récords ----------
+   Todo vive en este navegador: localStorage 'queQuepa1' y una copia de la versión anterior en 'queQuepa1_bak'
+   (si la principal se estropea, se recupera la copia). Un jugador es «3 letras + clase» (id = CLASE_INI, o -_INI sin clase).
+   En un artifact de claude.ai con `db`, los jugadores se comparten además en la colección 'players'. */
+const SAVE_KEY='queQuepa1';
+const normCls=v=>String(v||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+function pid(ini,cls){ return (cls||'-')+'_'+ini; }
+function blankRec(ini,cls){ return {id:pid(ini,cls),ini,cls:cls||'',best:{},stars:{},done:{},hs:{},q:{},total:0,levels:0,starsTotal:0,bestLv:null,plays:0,broken:0,secs:0,created:Date.now(),at:0}; }
+function recalc(r){ r.total=Object.values(r.best).reduce((a,b)=>a+(+b||0),0); r.levels=Object.keys(r.best).length; r.starsTotal=Object.values(r.stars).reduce((a,b)=>a+(+b||0),0);
+  let bl=null,bv=-1; for(const [k,v] of Object.entries(r.best)) if(v>bv){ bv=v; bl=Number(k.slice(1)); } r.bestLv=bl; return r; }
+function normRec(r){ const o=Object.assign(blankRec(r.ini,r.cls),r); o.cls=o.cls||''; o.id=pid(o.ini,o.cls); for(const k of ['best','stars','done','hs','q']) if(!o[k]||typeof o[k]!=='object') o[k]={}; return recalc(o); }
+/* juntar dos copias del mismo jugador sin perder nada: de cada nivel y casa se queda lo mejor */
+function mergeRec(a,b){ const o=normRec(JSON.parse(JSON.stringify(b))); if(!a) return o; const r=normRec(JSON.parse(JSON.stringify(a)));
+  for(const k of ['best','stars','hs']) for(const [kk,v] of Object.entries(o[k])) r[k][kk]=Math.max(r[k][kk]||0,+v||0);
+  for(const [kk,v] of Object.entries(o.done)) if(Array.isArray(v)) r.done[kk]=[...new Set([...(r.done[kk]||[]),...v])].sort((x,y)=>x-y);
+  if((o.plays||0)>(r.plays||0)){ r.q=o.q; r.plays=o.plays; r.broken=o.broken; r.secs=o.secs; }
+  r.at=Math.max(r.at||0,o.at||0); r.created=Math.min(r.created||Date.now(),o.created||Date.now()); return recalc(r); }
+function readSave(k){ try{ const raw=localStorage.getItem(k); if(!raw) return null; const o=JSON.parse(raw); return o&&typeof o==='object'&&o.players?o:null; }catch(e){ return null; } }
+const DB=(()=>{ const main=readSave(SAVE_KEY), bak=readSave(SAVE_KEY+'_bak'), d=main||bak||{v:1,players:{},teachers:[],lastCls:''};
+  if(typeof d.players!=='object') d.players={}; if(!Array.isArray(d.teachers)) d.teachers=[]; d.teachers.forEach(tc=>{ if(!Array.isArray(tc.classes)) tc.classes=[]; });
+  if(!main&&!bak){ const old=lsGet('qq_players',{}); for(const r of Object.values(old||{})) if(r&&r.ini){ const n=normRec(Object.assign({},r,{cls:''})); d.players[n.id]=n; } } /* v4 → jugadores sin clase */
+  for(const [id,r] of Object.entries(d.players)){ if(!r||!r.ini){ delete d.players[id]; continue; } d.players[id]=normRec(r); }
+  return d; })();
+function saveDB(){ try{ DB.v=1; DB.ts=Date.now(); const js=JSON.stringify(DB), prev=localStorage.getItem(SAVE_KEY); if(prev&&prev!==js&&prev.length>20) localStorage.setItem(SAVE_KEY+'_bak',prev); localStorage.setItem(SAVE_KEY,js); return true; }catch(e){ return false; } }
+if(!readSave(SAVE_KEY)) saveDB();
+function qStat(kind,ok){ if(!kind) return; const q=G.qs||(G.qs={}); const s=q[kind]||(q[kind]={ok:0,bad:0}); s[ok?'ok':'bad']++; }
+
+const FAME={db:null,shared:[],ready:null,
   init(){ if(this.ready) return this.ready; this.ready=(async()=>{ try{ this.db=window.claude&&window.claude.use?await window.claude.use('db'):null; }catch(e){ this.db=null; }
-    if(this.db){ try{ this.db.collection('players').orderBy('total','desc').limit(300).onSnapshot(s=>{ this.players=s.docs.map(d=>d.data()); if(!$('scrFame').hidden) renderFame(); if(!$('teacherPanel').hidden) renderTeacher(); },()=>{ this.db=null; }); }catch(e){ this.db=null; } } })(); return this.ready; },
-  local(){ return lsGet('qq_players',{}); },
-  all(){ return (this.db?this.players:Object.values(this.local())).filter(p=>p&&p.ini).slice().sort((a,b)=>(b.total||0)-(a.total||0)); },
-  rankOf(ini){ const i=this.all().findIndex(p=>p.ini===ini); return i<0?null:i+1; },
-  blank(ini){ return {ini,best:{},stars:{},done:{},hs:{},total:0,levels:0,starsTotal:0,plays:0}; },
-  async load(ini){ await this.init(); let rec=null;
-    if(this.db){ try{ const snap=await this.db.collection('players').doc('p_'+ini).get(); if(snap.exists) rec=snap.data(); }catch(e){} }
-    if(!rec) rec=this.local()[ini]||null; return Object.assign(this.blank(ini),rec||{}); },
-  merge(cur,ini,li,k,score,st,mode){ const r=Object.assign(this.blank(ini),cur?JSON.parse(JSON.stringify(cur)):{}); r.ini=ini; const L='L'+li, old=r.best[L]||0, improved=score>old;
-    if(improved) r.best[L]=score; r.stars[L]=Math.max(r.stars[L]||0,st); const d=new Set(r.done[L]||[]); d.add(k); r.done[L]=[...d].sort((a,b)=>a-b); r.hs[li+'-'+k]=Math.max(r.hs[li+'-'+k]||0,st);
-    r.total=Object.values(r.best).reduce((a,b)=>a+b,0); r.levels=Object.keys(r.best).length; r.starsTotal=Object.values(r.stars).reduce((a,b)=>a+b,0);
-    let bl=null,bv=-1; for(const [kk,v] of Object.entries(r.best)) if(v>bv){ bv=v; bl=Number(kk.slice(1)); } r.bestLv=bl; r.plays=(r.plays||0)+1; r.mode=mode; r.at=Date.now(); return {rec:r,improved,old}; },
-  async save(ini,li,k,score,st,mode){ await this.init(); let out=null;
-    if(this.db){ try{ const ref=this.db.collection('players').doc('p_'+ini); const snap=await ref.get(); out=this.merge(snap.exists?snap.data():null,ini,li,k,score,st,mode); await ref.set(out.rec);
-        const i=this.players.findIndex(p=>p.ini===ini); if(i>=0) this.players[i]=out.rec; else this.players.push(out.rec); }catch(e){ out=null; this.db=null; } }
-    const L=this.local(); if(!out) out=this.merge(L[ini],ini,li,k,score,st,mode); L[ini]=out.rec; lsSet('qq_players',L);
-    return out; },
-  async remove(ini){ await this.init(); if(this.db){ try{ await this.db.collection('players').doc('p_'+ini).delete(); }catch(e){} this.players=this.players.filter(p=>p.ini!==ini); }
-    const L=this.local(); delete L[ini]; lsSet('qq_players',L); },
+    if(this.db){ try{ this.db.collection('players').orderBy('total','desc').limit(500).onSnapshot(s=>{ this.shared=s.docs.map(d=>d.data()).filter(p=>p&&p.ini); refreshFameViews(); },()=>{ this.db=null; }); }catch(e){ this.db=null; } } })(); return this.ready; },
+  all(){ const m=new Map(); for(const r of Object.values(DB.players)) m.set(r.id,r);
+    if(this.db) for(const r0 of this.shared){ const r=normRec(r0); m.set(r.id,m.has(r.id)?mergeRec(m.get(r.id),r):r); }
+    return [...m.values()].sort((a,b)=>(b.total||0)-(a.total||0)); },
+  inClass(cls){ return this.all().filter(p=>(p.cls||'')===(cls||'')); },
+  rankOf(rec){ const i=this.inClass(rec.cls).findIndex(p=>p.id===rec.id); return i<0?null:i+1; },
+  async load(ini,cls){ await this.init(); const id=pid(ini,cls); let rec=DB.players[id]||null;
+    if(this.db){ try{ const s=await this.db.collection('players').doc('p_'+id).get(); if(s.exists) rec=mergeRec(rec,s.data()); }catch(e){} }
+    return rec?normRec(rec):blankRec(ini,cls); },
+  async save(rec,li,k,score,st,mode,qs,broken,secs){ await this.init();
+    const r=normRec(JSON.parse(JSON.stringify(rec))), L='L'+li, old=r.best[L]||0;
+    if(score>old) r.best[L]=score; r.stars[L]=Math.max(r.stars[L]||0,st); const d=new Set(r.done[L]||[]); d.add(k); r.done[L]=[...d].sort((a,b)=>a-b); r.hs[li+'-'+k]=Math.max(r.hs[li+'-'+k]||0,st);
+    for(const [kk,v] of Object.entries(qs||{})){ const q=r.q[kk]||(r.q[kk]={ok:0,bad:0}); q.ok+=v.ok; q.bad+=v.bad; }
+    r.plays++; r.broken+=broken||0; r.secs+=Math.round(secs||0); r.mode=mode; r.at=Date.now(); recalc(r);
+    DB.players[r.id]=r; DB.lastCls=r.cls; const ok=saveDB();
+    if(this.db){ try{ await this.db.collection('players').doc('p_'+r.id).set(r); }catch(e){} }
+    return {rec:r,improved:score>old,old,ok}; },
+  async remove(id){ delete DB.players[id]; saveDB(); if(this.db){ try{ await this.db.collection('players').doc('p_'+id).delete(); }catch(e){} this.shared=this.shared.filter(p=>normRec(p).id!==id); } },
 };
-let fameMine=null;
+function refreshFameViews(){ if(!$('scrFame').hidden) renderFame(); if(!$('scrTeacher').hidden&&TVIEW==='panel') renderTeacher(); }
+let fameMine=null, fameTab='cls';
 function openFame(){ showScreen('scrFame'); FAME.init().then(renderFame); renderFame(); focusFirst('scrFame'); }
-function renderFame(){ const body=$('fameBody'); body.innerHTML=''; const top=FAME.all().slice(0,15);
-  top.forEach((e,i)=>{ const tr=document.createElement('tr'); if(fameMine&&e.ini===fameMine) tr.className='me';
+function renderFame(){ const body=$('fameBody'); body.innerHTML=''; const me=G.player&&G.player.rec, cls=me&&me.cls, tabs=$('fameTabs'); tabs.innerHTML='';
+  if(cls) for(const [k,lab] of [['cls',t('fame_cls',{c:clsLabel(cls)})],['all',t('fame_all')]]){ const b=document.createElement('button'); b.type='button'; b.textContent=lab; b.setAttribute('aria-pressed',String(fameTab===k)); b.onclick=()=>{ fameTab=k; AU.sfx('click'); renderFame(); }; tabs.appendChild(b); }
+  tabs.hidden=!cls; const byCls=cls&&fameTab==='cls', top=(byCls?FAME.inClass(cls):FAME.all()).slice(0,15);
+  top.forEach((e,i)=>{ const tr=document.createElement('tr'); if(fameMine&&e.id===fameMine) tr.className='me';
     const cells=[String(i+1),String(e.ini||'???').slice(0,3),String(e.total||0),`${e.levels||0}/${LEVELS.length}`,'★ '+(e.starsTotal||0),e.bestLv!=null&&LEVELS[e.bestLv]?`${e.bestLv+1} · ${tn(LEVELS[e.bestLv].vn)}`:'—'];
-    cells.forEach((v,j)=>{ const td=document.createElement('td'); td.textContent=v; if(j===1) td.className='ini'; if(j>=2) td.className='r'; tr.appendChild(td); }); body.appendChild(tr); });
+    cells.forEach((v,j)=>{ const td=document.createElement('td'); td.textContent=v; if(j===1){ td.className='ini'; if(!byCls&&e.cls){ const s=document.createElement('span'); s.className='clstag'; s.textContent=e.cls; td.appendChild(s); } } if(j>=2) td.className='r'; tr.appendChild(td); }); body.appendChild(tr); });
   $('fameNote').textContent=top.length?(FAME.db?t('fame_shared'):t('fame_local')):t('fame_empty'); }
 
-/* ---------- editor para maestros (contraseña) ---------- */
-let teacherOk=false;
-function openTeacher(){ $('scrTeacher').hidden=false; $('teacherPanel').hidden=!teacherOk; $('teacherLogin').hidden=teacherOk; $('passMsg').textContent=''; $('inPass').value=''; if(teacherOk){ renderTeacher(); focusFirst('scrTeacher'); } else setTimeout(()=>$('inPass').focus(),30); }
-function closeTeacher(){ $('scrTeacher').hidden=true; renderFame(); focusFirst('scrFame'); }
-function renderTeacher(){ const body=$('teacherBody'); body.innerHTML=''; $('btnUnlockAll').textContent=G.unlockAll?t('unlock_all_on'):t('unlock_all_off');
-  FAME.all().forEach(e=>{ const tr=document.createElement('tr'); const td1=document.createElement('td'); td1.className='ini'; td1.textContent=e.ini; const td2=document.createElement('td'); td2.className='r'; td2.textContent=e.total||0;
-    const td3=document.createElement('td'); td3.className='r'; td3.textContent=`${e.levels||0}/${LEVELS.length}`; const td4=document.createElement('td'); td4.className='r';
-    const b=document.createElement('button'); b.type='button'; b.className='btn pink sm'; b.textContent=t('del'); let armed=false;
-    b.onclick=async()=>{ if(!armed){ armed=true; b.textContent=t('del_sure'); AU.sfx('warn'); return; } b.disabled=true; await FAME.remove(e.ini); AU.sfx('crash'); toast(t('deleted',{ini:e.ini})); renderTeacher(); focusFirst('scrTeacher'); };
-    td4.appendChild(b); tr.append(td1,td2,td3,td4); body.appendChild(tr); });
-  if(!body.children.length){ const tr=document.createElement('tr'); const td=document.createElement('td'); td.colSpan=4; td.textContent=t('fame_empty'); tr.appendChild(td); body.appendChild(tr); } }
-
-/* ---------- entrada con 3 letras ---------- */
+/* ---------- entrada con 3 letras (+ código de clase opcional) ---------- */
 const INI_CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 const INI={ch:[0,0,0],pos:0};
+function loginInfo(msg,bad){ const el=$('loginInfo'); el.textContent=msg||''; el.style.color=bad?'var(--brick)':'var(--leaf)'; }
 function openLogin(){ const prev=lsGet('qq_ini','AAA'); INI.ch=[...String(prev).padEnd(3,'A')].slice(0,3).map(c=>Math.max(0,INI_CH.indexOf(c))); INI.pos=0;
-  $('loginInfo').textContent=G.mode==='coop'?t('login_team'):''; showScreen('scrLogin'); renderIni(); FAME.init(); }
+  $('inCls').value=DB.lastCls||''; loginInfo(G.mode==='coop'?t('login_team'):''); showScreen('scrLogin'); renderIni(); FAME.init(); }
 function renderIni(){ const box=$('iniSlots'); box.innerHTML=''; for(let i=0;i<3;i++){ const s=document.createElement('div'); s.className='slot'+(i===INI.pos?' on':'');
     const up=document.createElement('button'); up.type='button'; up.className='arr'; up.textContent='▲'; up.setAttribute('aria-label','▲'); up.tabIndex=-1; up.onclick=()=>{ INI.pos=i; iniStep(1); };
     const ch=document.createElement('div'); ch.className='ch'; ch.textContent=INI_CH[INI.ch[i]]; ch.onclick=()=>{ INI.pos=i; renderIni(); };
@@ -2082,9 +2160,11 @@ function loginKey(e){ const k=e.key; if(document.activeElement&&document.activeE
   else if(k.length===1&&INI_CH.includes(k.toUpperCase())){ INI.ch[INI.pos]=INI_CH.indexOf(k.toUpperCase()); INI.pos=Math.min(2,INI.pos+1); AU.sfx('tick'); renderIni(); }
   else if(k==='Backspace'){ INI.pos=Math.max(0,INI.pos-1); renderIni(); } else return false; e.preventDefault(); return true; }
 let loginBusy=false;
-async function loginGo(){ if(loginBusy) return; loginBusy=true; const ini=INI.ch.map(i=>INI_CH[i]).join(''); lsSet('qq_ini',ini); AU.sfx('good');
-  const rec=await FAME.load(ini); G.player={ini,rec}; fameMine=ini; const n=LEVELS.filter((L,i)=>levelOpen(i)).length;
-  $('loginInfo').textContent=rec.plays?t('login_back',{ini,n,p:rec.total||0}):t('login_new',{ini});
+async function loginGo(){ if(loginBusy) return; const raw=$('inCls').value, cls=normCls(raw);
+  if(raw.trim()&&cls.length!==4){ loginInfo(t('cls_bad'),true); AU.sfx('bad'); $('inCls').focus(); return; }
+  loginBusy=true; const ini=INI.ch.map(i=>INI_CH[i]).join(''); lsSet('qq_ini',ini); DB.lastCls=cls; saveDB(); AU.sfx('good');
+  const rec=await FAME.load(ini,cls); G.player={ini,rec}; fameMine=rec.id; fameTab='cls'; const n=LEVELS.filter((L,i)=>levelOpen(i)).length;
+  loginInfo((rec.plays?t('login_back',{ini,n,p:rec.total||0}):t('login_new',{ini}))+(cls?' · '+t('fame_cls',{c:clsLabel(cls)}):''));
   setTimeout(()=>{ loginBusy=false; openCrew(); },rec.plays?1300:900); }
 function levelOpen(li){ if(li===0||G.unlockAll) return true; const r=G.player&&G.player.rec; return !!r&&(r.done['L'+(li-1)]||[]).length>=3; }
 function housesDone(li){ const r=G.player&&G.player.rec; return r?(r.done['L'+li]||[]):[]; }
@@ -2093,7 +2173,7 @@ function housesDone(li){ const r=G.player&&G.player.rec; return r?(r.done['L'+li
 const FOCUSABLE='button:not([disabled]),input:not([type=hidden]),select,[tabindex="0"]';
 function visibleEls(root){ return [...root.querySelectorAll(FOCUSABLE)].filter(el=>el.offsetParent!==null&&!el.closest('[hidden]')&&el.tabIndex!==-1); }
 function focusFirst(id){ setTimeout(()=>{ const root=$(id); if(!root||root.hidden) return; const els=visibleEls(root); const pref=els.find(e=>e.hasAttribute('data-af'))||els.find(e=>e.classList.contains('green'))||els.find(e=>e.classList.contains('card')&&!e.disabled)||els[0]; if(pref) pref.focus({preventScroll:true}); },40); }
-function activeLayer(){ for(const id of ['scrTeacher','scrCtrls','scrPause','scrResults']) if(!$(id).hidden) return $(id); for(const id of SCREENS) if(!$(id).hidden) return $(id); return null; }
+function activeLayer(){ for(const id of ['scrTeacher','scrClass','scrCtrls','scrPause','scrResults']) if(!$(id).hidden) return $(id); for(const id of SCREENS) if(!$(id).hidden) return $(id); return null; }
 function spatialMove(root,dx,dy){ const els=visibleEls(root); if(!els.length) return; const cur=document.activeElement; if(!els.includes(cur)){ els[0].focus(); return; }
   const r0=cur.getBoundingClientRect(), c0={x:r0.left+r0.width/2,y:r0.top+r0.height/2}; let best=null,bd=1e9;
   for(const el of els){ if(el===cur) continue; const r=el.getBoundingClientRect(), c={x:r.left+r.width/2,y:r.top+r.height/2}; const vx=c.x-c0.x, vy=c.y-c0.y; const along=vx*dx+vy*dy; if(along<=4) continue;
@@ -2111,10 +2191,157 @@ function updateHud(){ if($('hud').hidden) return; const lv=G.lvl; if(!lv) return
   setT('hudTime',fmtTime(G.time)); setT('hudErr',`${t('errors')} <b>${G.err}</b>`);
   const rv=$('hudRival'); rv.hidden=!G.race; if(G.race){ const tx=rivalText(); if(rv.textContent!==tx) rv.textContent=tx; } }
 /* =====================================================================
+   CLASES Y MAESTROS — sin servidor, igual que Samurai Pizza
+   - Cada ordenador guarda sus cuentas de maestro (DB.teachers), cada una con sus clases {code,name}.
+   - Crear una cuenta pide antes una multiplicación de 3×2 cifras (barrera para alumnos).
+   - Contraseñas con PBKDF2-SHA256 y sal (no se guardan en texto).
+   - Código de clase: 4 consonantes (sin vocales: no salen palabras feas). El alumno lo escribe al entrar o en «Mi clase».
+   - El alumno entrega su progreso como archivo (Google Classroom); el maestro carga muchos a la vez y ve su clase.
+   - Administrador: ADMIN_KEY, la misma contraseña de administrador que Samurai Pizza. Ve todo y gestiona las cuentas.
+   ===================================================================== */
+const ADMIN_KEY='pbkdf2$210000$205baca85b8c93ba8f7eb18e92cb37db$cdd0f76fa4c894a2d35e02deb986fc8b03f291d291460962754603b26e156069';
+const PW_ITER=100000, FILE_SEED=40817;
+const hexOf=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function pbkdf2(pw,saltHex,it){ const enc=new TextEncoder(), salt=new Uint8Array(saltHex.match(/../g).map(h=>parseInt(h,16)));
+  const key=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']); return hexOf(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:it,hash:'SHA-256'},key,256)); }
+const canCrypto=()=>!!(window.crypto&&crypto.subtle);
+async function isAdminPw(pw){ if(!ADMIN_KEY||!pw||!canCrypto()) return false; try{ const [,it,salt,h]=ADMIN_KEY.split('$'); return await pbkdf2(pw,salt,+it)===h; }catch(e){ return false; } }
+async function makePw(pw){ const s=hexOf(crypto.getRandomValues(new Uint8Array(16))); return {s,h:await pbkdf2(pw,s,PW_ITER)}; }
+async function checkPw(tc,pw){ try{ return !!(tc&&tc.s&&tc.h)&&await pbkdf2(pw,tc.s,PW_ITER)===tc.h; }catch(e){ return false; } }
+/* firma ligera de los archivos: detecta archivos retocados a mano (no es seguridad real) */
+function qhash(str,seed){ let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed; for(let i=0;i<str.length;i++){ const c=str.charCodeAt(i); h1=Math.imul(h1^c,2654435761); h2=Math.imul(h2^c,1597334677); }
+  h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909); h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909); return (4294967296*(2097151&h2)+(h1>>>0)).toString(36); }
+const sigOf=list=>qhash(JSON.stringify(list),FILE_SEED);
+const dstr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
+
+/* ---------- archivos ---------- */
+function download(name,text,type){ const url=URL.createObjectURL(new Blob([text],{type})), a=document.createElement('a'); a.href=url; a.download=name; document.body.append(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },500); }
+function playersFile(list,name){ const players=JSON.parse(JSON.stringify(list)); download(name,JSON.stringify({app:'que-quepa',v:1,date:dstr(new Date()),sig:sigOf(players),data:{players}},null,1),'application/json'); }
+/* devuelve nº de jugadores leídos, -1 si no es un archivo del juego, -2 si se ha retocado a mano */
+function readPlayersFile(o){ if(!o||o.app!=='que-quepa'||!o.data||!Array.isArray(o.data.players)) return -1; if(o.sig!==sigOf(o.data.players)) return -2; let n=0;
+  for(const p of o.data.players){ if(!p||!/^[A-Z0-9]{3}$/.test(p.ini||'')) continue; const cls=normCls(p.cls); if(p.cls&&cls.length!==4) continue;
+    const r=normRec(Object.assign({},p,{cls})); DB.players[r.id]=mergeRec(DB.players[r.id],r); n++; }
+  saveDB(); return n; }
+async function readFiles(files){ const out={n:0,bad:0,tam:0}; for(const f of files){ let k=-1; try{ k=readPlayersFile(JSON.parse(await f.text())); }catch(e){} if(k===-2) out.tam++; else if(k<0) out.bad++; else out.n+=k; } return out; }
+const safeName=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'-').replace(/^-|-$/g,'')||'clase';
+
+/* ---------- clases ---------- */
+function allClasses(){ return DB.teachers.flatMap(tc=>tc.classes.map(c=>({...c,owner:tc}))); }
+function clsLabel(c){ if(!c) return t('fame_nocls'); const k=allClasses().find(x=>x.code===c); return k&&k.name?`${k.name} · ${c}`:c; }
+function newClsCode(){ const A='BCDFGHJKLMNPQRSTVWXZ', used=new Set([...allClasses().map(c=>c.code),...Object.values(DB.players).map(p=>p.cls)]); let c;
+  do{ c=''; for(let i=0;i<4;i++) c+=A[rnd(A.length)]; }while(used.has(c)); return c; }
+
+/* ---------- «Mi clase» (alumno) ---------- */
+function openClass(){ if(!G.player) return; $('scrClass').hidden=false; $('inClsCode').value=''; $('clsMsg').textContent=''; renderClass(); focusFirst('scrClass'); }
+function closeClass(){ $('scrClass').hidden=true; openLevels(); }
+function renderClass(){ const r=G.player.rec; $('clsWho').textContent=r.ini; $('clsCur').textContent=r.cls?t('cls_in',{c:clsLabel(r.cls)}):t('cls_none'); $('btnClsSend').disabled=!r.plays; }
+function clsMsg(s,bad){ const m=$('clsMsg'); m.textContent=s; m.style.color=bad?'var(--brick)':'var(--leaf)'; }
+function joinClass(){ const c=normCls($('inClsCode').value); if(c.length!==4){ clsMsg(t('cls_bad'),true); AU.sfx('bad'); return; }
+  const r=G.player.rec; if(r.cls===c){ clsMsg(t('cls_in',{c:clsLabel(c)})); return; }
+  const moved=normRec(Object.assign(JSON.parse(JSON.stringify(r)),{cls:c})), merged=mergeRec(DB.players[moved.id],moved);
+  if(DB.players[r.id]) delete DB.players[r.id]; if(merged.plays) DB.players[merged.id]=merged; DB.lastCls=c; saveDB();
+  G.player.rec=merged; fameMine=merged.id; AU.sfx('good'); clsMsg(t('cls_joined',{c:clsLabel(c)})); $('inClsCode').value=''; renderClass(); }
+function sendMine(){ const r=G.player.rec; if(!r.plays) return; playersFile([r],`que-quepa_${r.ini}_${r.cls||'sin-clase'}_${dstr(new Date())}.json`); AU.sfx('good'); clsMsg(t('cls_sent')); }
+async function loadMine(files){ const r=G.player.rec; let k=-1, mine=null; try{ const o=JSON.parse(await files[0].text()); k=readPlayersFile(o); if(k>0) mine=DB.players[r.id]; }catch(e){}
+  if(k===-2){ clsMsg(t('file_tamper'),true); AU.sfx('bad'); return; } if(k<0){ clsMsg(t('file_bad'),true); AU.sfx('bad'); return; }
+  if(mine){ G.player.rec=normRec(mine); } clsMsg(mine?t('cls_loaded'):t('cls_loaded_other')); AU.sfx('good'); renderClass(); }
+
+/* ---------- panel de maestros ---------- */
+let TS=null, TVIEW='login', TF='*', TQ=null, TNEXT=null, TMSG=null; const TARM={};
+const isAdm=()=>!!(TS&&TS.role==='admin');
+const curT=()=>TS&&TS.role==='teacher'?DB.teachers.find(x=>x.id===TS.tid)||null:null;
+function myClasses(){ if(isAdm()) return allClasses(); const me=curT(); return me?me.classes.map(c=>({...c,owner:me})):[]; }
+function myStudents(all){ const codes=myClasses().map(c=>c.code), list=FAME.all().filter(p=>isAdm()||(p.cls&&codes.includes(p.cls))); return all?list:list.filter(p=>TF==='*'||(TF==='-'?!p.cls:p.cls===TF)); }
+function el(tag,props,...kids){ const e=document.createElement(tag); for(const [k,v] of Object.entries(props||{})){ if(k==='on') for(const [ev,fn] of Object.entries(v)) e.addEventListener(ev,fn); else if(k in e) e[k]=v; else e.setAttribute(k,v); }
+  for(const k of kids.flat()) if(k!=null&&k!==false) e.append(k instanceof Node?k:String(k)); return e; }
+const tbtn=(cls,label,fn,type='button')=>el('button',{className:'btn sm '+cls,type,on:fn?{click:fn}:{}},label);
+function armBtn(key,fn){ const b=tbtn('pink',TARM[key]?t('del_sure'):t('del'),async()=>{ if(!TARM[key]){ TARM[key]=1; b.textContent=t('del_sure'); AU.sfx('warn'); return; } delete TARM[key]; b.disabled=true; await fn(); AU.sfx('crash'); }); return b; }
+function tGo(v,msg){ TVIEW=v; if(msg!==undefined) TMSG=msg; renderTeacher(); }
+function openTeacher(){ $('scrTeacher').hidden=false; TVIEW=TS?'panel':'login'; TMSG=canCrypto()?null:[t('t_no_crypto'),false]; renderTeacher(); }
+function closeTeacher(){ $('scrTeacher').hidden=true; TS=null; TVIEW='login'; for(const k in TARM) delete TARM[k]; renderFame(); focusFirst('scrFame'); }
+function renderTeacher(){ const box=$('tBody'); box.innerHTML='';
+  if(TMSG){ box.append(el('p',{className:'tmsg'+(TMSG[1]?'':' bad')},TMSG[0])); TMSG=null; }
+  ({login:vLogin,adult:vAdult,create:vCreate,forgot:vForgot,panel:vPanel}[TVIEW]||vLogin)(box);
+  if(!box.querySelector('[data-focus]')) focusFirst('scrTeacher'); }
+const focusSoon=e=>{ e.dataset.focus='1'; setTimeout(()=>e.focus({preventScroll:true}),40); return e; };
+const field=(label,input)=>el('label',{className:'tfield'},el('span',{},label),input);
+function adult(next){ const x=213+rnd(277), y=23+rnd(27); TQ={x,y}; TNEXT=next; tGo('adult'); }
+
+function vLogin(box){ const T=DB.teachers;
+  box.append(el('p',{className:'small'},T.length?t('t_login_note'):t('t_none')));
+  const sel=el('select',{className:'inp'},T.map(tc=>el('option',{value:tc.id},tc.name||'—'))), pw=focusSoon(el('input',{className:'inp',type:'password',autocomplete:'current-password'}));
+  box.append(el('form',{className:'tform',on:{submit:async e=>{ e.preventDefault(); const v=pw.value; if(!v) return; const tc=T.find(x=>x.id===sel.value);
+      if(tc&&await checkPw(tc,v)){ TS={role:'teacher',tid:tc.id}; TF='*'; AU.sfx('good'); return tGo('panel'); }
+      if(await isAdminPw(v)){ TS={role:'admin'}; TF='*'; AU.sfx('good'); return tGo('panel'); }
+      AU.sfx('bad'); tGo('login',[t('bad_pass'),false]); }}},
+    T.length?field(t('t_who'),sel):null, field(t('t_pw'),pw), tbtn('green',t('enter'),null,'submit')));
+  box.append(el('div',{className:'row'},tbtn('blue',t('t_new'),()=>adult('create')),T.length?tbtn('ghost',t('t_forgot'),()=>adult('forgot')):null)); }
+function vAdult(box){ const inp=focusSoon(el('input',{className:'inp',inputMode:'numeric',autocomplete:'off'}));
+  box.append(el('form',{className:'tform',on:{submit:e=>{ e.preventDefault(); if(Number(inp.value.replace(/\D/g,''))===TQ.x*TQ.y){ AU.sfx('good'); tGo(TNEXT); } else { AU.sfx('bad'); inp.value=''; tGo('adult',[t('t_adult_bad'),false]); } }}},
+    field(t('t_adult',{q:`${TQ.x} × ${TQ.y}`}),inp), tbtn('green',t('continue'),null,'submit')),
+    el('div',{className:'row'},tbtn('ghost',t('back'),()=>tGo('login')))); }
+function pwPair(){ return [el('input',{className:'inp',type:'password',autocomplete:'new-password'}),el('input',{className:'inp',type:'password',autocomplete:'new-password'})]; }
+function pwCheck(a,b){ if(a.length<4) return t('t_pw_short'); if(a!==b) return t('t_pw_diff'); return null; }
+function vCreate(box){ const name=focusSoon(el('input',{className:'inp',maxLength:30,autocomplete:'off'})), [p1,p2]=pwPair();
+  box.append(el('form',{className:'tform',on:{submit:async e=>{ e.preventDefault(); const n=name.value.trim().slice(0,30); if(!n){ name.focus(); return; } const bad=pwCheck(p1.value,p2.value); if(bad){ AU.sfx('bad'); p1.value=p2.value=''; TMSG=[bad,false]; return renderTeacher(); }
+      if(!canCrypto()) return tGo('create',[t('t_no_crypto'),false]); const id='t'+Date.now().toString(36)+rnd(1296).toString(36);
+      DB.teachers.push(Object.assign({id,name:n,classes:[]},await makePw(p1.value))); saveDB(); TS={role:'teacher',tid:id}; TF='*'; AU.sfx('good'); tGo('panel',[t('t_welcome',{n}),true]); }}},
+    field(t('t_name'),name), field(t('t_pw'),p1), field(t('t_pw2'),p2), tbtn('green',t('t_create'),null,'submit')),
+    el('div',{className:'row'},tbtn('ghost',t('back'),()=>tGo('login')))); }
+function vForgot(box){ const T=DB.teachers, sel=el('select',{className:'inp'},T.map(tc=>el('option',{value:tc.id},tc.name||'—'))), [p1,p2]=pwPair(); focusSoon(p1);
+  box.append(el('p',{className:'small'},t('t_forgot_note')), el('form',{className:'tform',on:{submit:async e=>{ e.preventDefault(); const bad=pwCheck(p1.value,p2.value); if(bad){ AU.sfx('bad'); p1.value=p2.value=''; TMSG=[bad,false]; return renderTeacher(); }
+      const tc=T.find(x=>x.id===sel.value); if(!tc) return; Object.assign(tc,await makePw(p1.value)); saveDB(); AU.sfx('good'); tGo('login',[t('t_pw_reset'),true]); }}},
+    field(t('t_who'),sel), field(t('t_pw'),p1), field(t('t_pw2'),p2), tbtn('green',t('t_save'),null,'submit')),
+    el('div',{className:'row'},tbtn('ghost',t('back'),()=>tGo('login')))); }
+
+const pct=q=>{ const n=q?q.ok+q.bad:0; return n?Math.round(q.ok/n*100)+'%':'—'; };
+const lastDay=ms=>ms?new Date(ms).toLocaleDateString(LANG==='en'?'en-US':'es-ES',{day:'numeric',month:'short'}):'—';
+function vPanel(box){ const me=curT(); if(!me&&!isAdm()){ TS=null; return vLogin(box); }
+  const adm=isAdm(), cls=myClasses(), all=FAME.all();
+  box.append(el('div',{className:'row tbar'},el('b',{},adm?t('t_admin'):t('t_hello',{n:me.name})),tbtn('ghost',t('t_logout'),()=>{ TS=null; tGo('login'); })));
+  box.append(el('p',{className:'small'},t('t_help')));
+  /* clases */
+  box.append(el('h3',{},adm?t('t_allclasses'):t('t_classes')));
+  const ctb=el('tbody'); for(const c of cls) ctb.append(el('tr',{},el('td',{},c.name||'—'),el('td',{className:'code'},c.code),el('td',{className:'r'},all.filter(p=>p.cls===c.code).length),adm?el('td',{},c.owner.name):null,
+    el('td',{className:'r'},armBtn('c'+c.code,()=>{ c.owner.classes=c.owner.classes.filter(x=>x.code!==c.code); saveDB(); if(TF===c.code) TF='*'; tGo('panel',[t('t_cls_gone',{c:c.code}),true]); }))));
+  if(!cls.length) ctb.append(el('tr',{},el('td',{colSpan:5,className:'small'},adm?t('t_no_cls_adm'):t('t_no_cls'))));
+  box.append(el('table',{className:'fame tt'},el('thead',{},el('tr',{},el('th',{},t('t_cls_name')),el('th',{},t('t_cls_code')),el('th',{className:'r'},t('t_cls_n')),adm?el('th',{},t('t_cls_owner')):null,el('th',{}))),ctb));
+  if(me){ const inp=el('input',{className:'inp',maxLength:30,placeholder:t('t_cls_ph'),autocomplete:'off'});
+    box.append(el('form',{className:'row',on:{submit:e=>{ e.preventDefault(); const name=inp.value.trim().slice(0,30)||`${t('my_class')} ${me.classes.length+1}`, code=newClsCode();
+      me.classes.push({code,name}); saveDB(); AU.sfx('good'); tGo('panel',[t('t_cls_made',{c:code,n:name}),true]); }}},inp,tbtn('green',t('t_cls_new'),null,'submit'))); }
+  /* alumnos */
+  box.append(el('h3',{},t('t_students')));
+  const fsel=el('select',{className:'inp',on:{change:()=>{ TF=fsel.value; tGo('panel'); }}},el('option',{value:'*'},t('t_filter_all')),cls.map(c=>el('option',{value:c.code},`${c.name} · ${c.code}`)),adm?el('option',{value:'-'},t('fame_nocls')):null);
+  fsel.value=[...fsel.options].some(o=>o.value===TF)?TF:'*';
+  const fin=el('input',{type:'file',accept:'.json,application/json',multiple:true,hidden:true,on:{change:async()=>{ const r=await readFiles([...fin.files]); fin.value='';
+    const msg=[t('t_loaded',{n:r.n}),r.tam?t('t_tamper_n',{n:r.tam}):'',r.bad?t('t_bad_n',{n:r.bad}):''].filter(Boolean).join(' '); AU.sfx(r.n&&!r.bad&&!r.tam?'good':'bad'); tGo('panel',[msg,!r.bad&&!r.tam]); }}});
+  const list=myStudents(false);
+  box.append(el('div',{className:'row'},fsel,tbtn('blue',t('t_load'),()=>fin.click()),fin,tbtn('ghost',t('t_csv'),()=>csvFile(list)),tbtn('ghost',t('t_backup'),()=>playersFile(myStudents(true),`que-quepa_copia_${dstr(new Date())}.json`))));
+  const stb=el('tbody'); for(const p of list){ const q=p.q||{};
+    stb.append(el('tr',{},el('td',{className:'ini'},p.ini),el('td',{className:'small'},p.cls||'—'),el('td',{className:'r'},p.total||0),el('td',{className:'r'},`${p.levels||0}/${LEVELS.length}`),el('td',{className:'r'},'★ '+(p.starsTotal||0)),
+      el('td',{className:'r'},pct(q.area)),el('td',{className:'r'},pct(q.shape)),el('td',{className:'r'},pct(q.truck)),el('td',{className:'r small'},lastDay(p.at)),
+      el('td',{className:'r'},armBtn('p'+p.id,async()=>{ await FAME.remove(p.id); tGo('panel',[t('deleted',{ini:p.ini}),true]); })))); }
+  if(!list.length) stb.append(el('tr',{},el('td',{colSpan:10,className:'small'},t('t_no_students'))));
+  box.append(el('table',{className:'fame tt'},el('thead',{},el('tr',{},[t('f_name'),t('t_cls_code'),t('f_total'),t('f_levels'),t('f_stars'),t('t_area'),t('t_shape'),t('t_truck'),t('t_last'),''].map((h,i)=>el('th',{className:i>=2&&i<9?'r':''},h)))),stb));
+  box.append(el('p',{className:'small'},t('t_pct_note')));
+  box.append(el('div',{className:'row'},tbtn('pink',G.unlockAll?t('unlock_all_on'):t('unlock_all_off'),()=>{ G.unlockAll=!G.unlockAll; AU.sfx('click'); tGo('panel'); })));
+  /* administrador: cuentas de maestro */
+  if(adm){ box.append(el('h3',{},t('t_teachers'))); const ttb=el('tbody');
+    for(const tc of DB.teachers) ttb.append(el('tr',{},el('td',{},tc.name||'—'),el('td',{className:'r'},tc.classes.length),el('td',{className:'r'},armBtn('t'+tc.id,()=>{ DB.teachers=DB.teachers.filter(x=>x!==tc); saveDB(); tGo('panel',[t('t_teacher_gone',{n:tc.name}),true]); }))));
+    if(!DB.teachers.length) ttb.append(el('tr',{},el('td',{colSpan:3,className:'small'},t('t_none'))));
+    box.append(el('table',{className:'fame tt'},el('thead',{},el('tr',{},el('th',{},t('t_name')),el('th',{className:'r'},t('t_classes')),el('th',{}))),ttb)); } }
+function csvFile(list){ const esc=v=>'"'+String(v).replace(/"/g,'""')+'"', q=(p,k)=>pct((p.q||{})[k]);
+  const head=[t('f_name'),t('t_cls_code'),t('t_cls_name'),t('f_total'),t('f_levels'),t('f_stars'),t('t_area'),t('t_shape'),t('t_truck'),t('t_free'),t('t_games'),t('r_broken'),t('t_minutes'),t('t_last')];
+  const rows=list.map(p=>[p.ini,p.cls||'',p.cls?(allClasses().find(c=>c.code===p.cls)||{}).name||'':'',p.total||0,p.levels||0,p.starsTotal||0,q(p,'area'),q(p,'shape'),q(p,'truck'),q(p,'free'),p.plays||0,p.broken||0,Math.round((p.secs||0)/60),p.at?dstr(new Date(p.at)):'']);
+  download(`que-quepa_${safeName(TF==='*'?'alumnos':TF)}_${dstr(new Date())}.csv`,'\ufeff'+[head,...rows].map(r=>r.map(esc).join(',')).join('\n'),'text/csv'); AU.sfx('good'); }
+/* =====================================================================
    ONLINE (carrera) + entrada + bucle principal
    ===================================================================== */
 const Net={room:null,ready:false,named:null,role:null,code:null,nick:'',peers:[],lastStart:0,ph:'sala'};
-(async()=>{ try{ Net.room=window.claude&&window.claude.use?await window.claude.use('room'):null; }catch(e){ Net.room=null; } Net.ready=true; lobbyStatus(); })();
+(async()=>{ try{ Net.room=window.claude&&window.claude.use?await window.claude.use('room'):null; }catch(e){ Net.room=null; } Net.ready=true; lobbyStatus(); applyOnline(); })();
+/* fuera de claude.ai (p. ej. GitHub Pages) no hay carrera online: se oculta el botón y el pie explica dónde se guarda el progreso */
+function applyOnline(){ const off=Net.ready&&!Net.room; $('btnRace').hidden=off; $('btnFame').classList.toggle('wide',off); const f=document.querySelector('.foot'); if(f) f.dataset.i18n=off?'foot_web':'foot'; applyLang(); }
 Net.nick=lsGet('qq_nick','');
 function rival(){ return Net.peers.find(p=>!p.sameTab&&p.kind==='viewer'&&p.presence&&p.presence.nick!=null)||null; }
 const cleanName=s=>String(s||'').replace(/[^\p{L}\p{N} _.-]/gu,'').slice(0,12)||'Rival';
@@ -2169,6 +2396,7 @@ window.addEventListener('keydown',e=>{
   if(activeLayer()===$('scrLogin')&&tag!=='INPUT'){ if(loginKey(e)) return; }
   if(e.key==='Escape'){ e.preventDefault();
     if(!$('scrTeacher').hidden){ closeTeacher(); return; }
+    if(!$('scrClass').hidden){ closeClass(); return; }
     if(!$('scrCtrls').hidden){ $('scrCtrls').hidden=true; focusFirst('scrPause'); return; }
     if(canPause()&&!QA){ togglePause(); return; }
     const L=activeLayer(); if(L&&ESC_BACK[L.id]&&$(ESC_BACK[L.id])) $(ESC_BACK[L.id]).click(); return; }
@@ -2222,8 +2450,14 @@ $('btnLoginGo').onclick=()=>loginGo();
 $('btnLoginBack').onclick=go(()=>showScreen('scrTitle'));
 $('btnTeacher').onclick=go(()=>openTeacher());
 $('btnTeacherClose').onclick=go(()=>closeTeacher());
-$('teacherLogin').addEventListener('submit',e=>{ e.preventDefault(); if($('inPass').value==='6565'){ teacherOk=true; AU.sfx('good'); openTeacher(); } else { $('passMsg').textContent=t('bad_pass'); AU.sfx('bad'); $('inPass').select(); } });
-$('btnUnlockAll').onclick=()=>{ G.unlockAll=!G.unlockAll; AU.sfx('click'); renderTeacher(); };
+$('btnMyClass').onclick=go(()=>openClass());
+$('btnClassClose').onclick=go(()=>closeClass());
+$('clsJoin').addEventListener('submit',e=>{ e.preventDefault(); joinClass(); });
+$('btnClsSend').onclick=()=>sendMine();
+$('btnClsLoad').onclick=()=>$('clsFile').click();
+$('clsFile').addEventListener('change',async()=>{ const f=[...$('clsFile').files]; $('clsFile').value=''; if(f.length) await loadMine(f); });
+for(const id of ['inCls','inClsCode']) $(id).addEventListener('input',e=>{ const v=normCls(e.target.value); if(e.target.value!==v) e.target.value=v; if(id==='inCls'&&$('loginInfo').style.color.includes('brick')) loginInfo(''); });
+$('inCls').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); loginGo(); } });
 $('btnMusic').onclick=()=>{ AU.init(); const on=AU.toggle(); $('btnMusic').classList.toggle('off',!on); $('btnMusic').blur(); };
 $('btnPause').onclick=()=>{ togglePause(true); };
 $('btnResume').onclick=go(()=>togglePause(false));

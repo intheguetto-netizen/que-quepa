@@ -4,7 +4,7 @@ Juego educativo en pixel art (navegador, sin dependencias ni frameworks) para pr
 
 ## Cómo se trabaja
 - **Edita siempre en `src/`** y luego ejecuta `./build.sh`. `index.html` y `dist/artifact.html` se generan: no los edites a mano.
-- Después de cada cambio: `./build.sh && python3 tests/smoke.py` (necesita `pip install playwright` y `playwright install chromium`).
+- Después de cada cambio: `./build.sh && python3 tests/smoke.py && python3 tests/classes.py` (necesita `pip install playwright` y `playwright install chromium`; con otro Chrome: `CHROME=/usr/bin/google-chrome`).
 - `index.html` (en la raíz) es la página completa que sirve **GitHub Pages**. Hay que hacer commit de él después de construir.
 - `dist/artifact.html` es el mismo juego sin `<html>/<head>/<body>`, para publicarlo como **artifact de claude.ai** con las capabilities `db` y `room`.
 
@@ -21,31 +21,44 @@ src/js/05_levels.js  LEVELS (8), partición guillotina + fusiones en L/T, casas 
 src/js/06_audio.js   9 pistas de música procedurales (WebAudio) + efectos (AU.sfx)
 src/js/07_house.js   escena casa: llegada, mozos, coger/llevar/soltar, ayudantes, frágiles (QTE), teclado
 src/js/08_pack.js    escena camión: encajar piezas (ratón, táctil, cursores de teclado), rotación
-src/js/09_ui.js      preguntas, pantallas, resultados/puntos, FAME (salón de la fama), editor de maestros, login de 3 letras, navegación de menús con teclado, HUD
+src/js/09_ui.js      preguntas, pantallas, resultados/puntos, guardado (DB, saveDB, FAME), salón de la fama con pestaña de clase, login de 3 letras + código de clase, navegación de menús con teclado, HUD
+src/js/09b_classes.js cuentas de maestro, clases, «Mi clase» del alumno, archivos de progreso (entregar/cargar), panel de maestros, CSV
 src/js/10_main.js    carrera online (Net, room), entrada de teclado/puntero, botones, bucle principal
 ```
 Los archivos JS se concatenan en orden en un único `<script>` con `'use strict'`: todo comparte ámbito global y **el orden importa** (p. ej. el bloque de frágiles va al final de 03_items.js porque usa `CAT`; las `let/const` de nivel superior no están en `window`).
 
 ## Reglas del juego (estado v4)
-- Inicio: 3 letras (iniciales) → equipo (personalización) → niveles → casa. Progreso y puntos se guardan solos con esas 3 letras.
+- Inicio: 3 letras (iniciales) + código de clase opcional (4 letras) → equipo → niveles → casa. Progreso y puntos se guardan solos con «3 letras + clase».
 - 8 niveles, 10 casas por nivel. Se empieza en el nivel 1; un nivel se abre al completar **3 casas** del anterior (`levelOpen`).
 - Puntos globales = suma del mejor resultado en cada nivel. Cada objeto roto resta 250.
 - Muebles grandes necesitan 2–3 mozos. Objetos frágiles se tambalean: Espacio/clic para estabilizar; 3 golpes = roto.
 - Controles: J1 flechas + Espacio (coger/dejar) + Ctrl (llamar ayudante) + X (despedir ayudantes) + Tab (otro mozo) + F (planta); J2 WASD + Q + E. En el camión: R/Ctrl gira. Esc = pausa/volver. Menús navegables con flechas + Enter.
-- Editor de maestros con contraseña **6565** (`btnPass` en 10_main.js): borra jugadores y abre todos los niveles durante la sesión.
+- Ya no hay contraseña única (la antigua 6565 desapareció): ver **Clases y maestros**.
 
-## Datos y modo online
-- `FAME` (09_ui.js) usa `window.claude.use('db')` si existe (colección `players`, documentos `p_XXX`). Si no existe —p. ej. en **GitHub Pages**— usa `localStorage` (`qq_players`): el salón de la fama es **solo de ese navegador**.
-- La carrera online (`Net`, 10_main.js) usa `window.claude.use('room')`; fuera de claude.ai muestra el aviso `net_none` y no funciona.
-- Otras claves de localStorage: `qq_lang`, `qq_ini`.
+## Datos y guardado (09_ui.js)
+- Todo en `localStorage['queQuepa1']` = `DB` `{v,players:{id:rec},teachers:[…],lastCls}`. `saveDB()` guarda antes la versión anterior en `queQuepa1_bak`; al cargar, si la principal está estropeada se usa la copia. Migra desde v4 (`qq_players` → jugadores sin clase).
+- Jugador: id `CLASE_INI` (sin clase: `-_INI`), con `best/stars/done/hs` por nivel y casa, `q` (aciertos a la primera por tipo de pregunta: `area`, `shape`, `truck`, `free`; los cuenta `qStat` desde `askNow` con `cfg.kind`), `plays`, `broken`, `secs`, `at`.
+- `mergeRec(a,b)` junta dos copias sin perder nada (lo mejor de cada nivel/casa; `q` y contadores de la que tenga más partidas). Se usa al cargar archivos y al cambiar de clase.
+- `FAME` lee/guarda jugadores; si existe `window.claude.use('db')` (artifact de claude.ai) los comparte además en la colección `players` (doc `p_<id>`). En **GitHub Pages** todo es local a cada navegador.
+- Otras claves: `qq_lang`, `qq_ini`, `qq_looks`, `qq_best2` (antigua).
+
+## Clases y maestros (09b_classes.js) — mismo sistema que Samurai Pizza, sin servidor
+- Cuentas de maestro por ordenador (`DB.teachers`), contraseña con PBKDF2-SHA256 + sal (`makePw`/`checkPw`). Crear cuenta o «He olvidado la contraseña» piden una multiplicación de 3×2 cifras (`adult`).
+- Administrador: `ADMIN_KEY`, **la misma contraseña de administrador que Samurai Pizza**. Ve todas las clases y alumnos (también sin clase) y puede borrar cuentas de maestro.
+- Clases `{code,name}`: código de **4 consonantes** (`newClsCode`, sin vocales para que no salgan palabras). El alumno lo escribe al entrar (`#inCls`) o en «Mi clase» (`#scrClass`, botón en la pantalla de niveles).
+- Flujo: el alumno pulsa «Entregar mi progreso» (archivo `que-quepa_INI_CLASE_fecha.json`) y lo sube a Google Classroom; el maestro carga muchos a la vez en su panel, filtra por clase, ve % de aciertos a la primera y descarga CSV (con BOM para Excel) o una copia de seguridad.
+- Archivos `{app:'que-quepa',v:1,date,sig,data:{players}}` con firma ligera `sigOf` (detecta retoques a mano: `readPlayersFile` devuelve -2). No es seguridad real.
+- «Abrir todos los niveles (esta sesión)» está dentro del panel.
+
+## Modo online
+- La carrera online (`Net`, 10_main.js) usa `window.claude.use('room')`; fuera de claude.ai se oculta el botón (`applyOnline`) y el pie usa `foot_web`.
 
 ## Cuidado con
-- En GitHub Pages el código es público: la contraseña 6565 se puede leer. Solo protege de forma casual.
+- En GitHub Pages el código es público: las contraseñas de maestro van con hash y sal, pero todo vive en el navegador; es protección ligera pensada para alumnos.
 - Movimiento de mozos: pies ±3 px, `freeSpot` para escapar si quedan en un píxel bloqueado, deslizamiento en esquinas; la ruta por el bordillo solo si el segmento choca con el camión (`segHitsRect`). Cambiar esto puede volver a dejar mozos atascados: prueba todos los niveles en 1J y 2J.
 - Las preguntas se encadenan (`askChain`) para que no se solapen.
 - No hay marcas reales: los objetos (consolas, etc.) son genéricos.
 
 ## Ideas pendientes
 - Salón de la fama compartido y carrera online también en GitHub Pages (necesitaría un servicio externo, p. ej. Firebase o Supabase).
-- El texto del pie (`foot` en 01_core.js) dice que el modo online funciona con la cuenta de claude.ai; adaptarlo según dónde se publique.
 - Ampliar `tests/` con un bot de teclado que juegue niveles completos y detecte mozos atascados (existía en la versión anterior pero se perdió).

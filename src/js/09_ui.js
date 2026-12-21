@@ -26,7 +26,7 @@ function askNow(cfg){ return new Promise(res=>{
   const opts=$('qOpts'); opts.innerHTML=''; let wrong=0, done=false; QA={cfg,hint:0}; drawQ();
   cfg.options.forEach((v,i)=>{ const b=document.createElement('button'); b.type='button'; b.className='btn opt2'; b.textContent=v; b.id='qopt'+i;
     b.onclick=()=>{ if(done||b.disabled) return;
-      if(v===cfg.answer){ done=true; b.classList.add('good'); AU.sfx('good'); $('qFeedback').textContent=cfg.good; QA.hint=Math.max(QA.hint,1); drawQ();
+      if(v===cfg.answer){ done=true; qStat(cfg.kind,wrong===0); b.classList.add('good'); AU.sfx('good'); $('qFeedback').textContent=cfg.good; QA.hint=Math.max(QA.hint,1); drawQ();
         setTimeout(()=>{ $('scrQuestion').hidden=true; G.modal=false; QA=null; res(wrong); },950); }
       else { wrong++; G.err++; b.classList.add('bad'); b.disabled=true; AU.sfx('bad'); QA.hint=Math.min(2,QA.hint+1); $('qHint').textContent=cfg.hints[QA.hint-1]||''; drawQ(); netProgress(); } };
     opts.appendChild(b); });
@@ -58,17 +58,17 @@ function itemNote(it){ const a=[]; if(it.rare) a.push(t('q_rare',{r:tn(it.rare)}
 function askArea(it){ const n=it.area, note=itemNote(it), noteFrag=!!it.fragile;
   if(!it.shaped){ const w=it.w, h=it.h; if(n<=2&&!note){ toast(t('t_cells',{name:tn(it.name),w,h,n,c:t('cells')}),1800); return Promise.resolve(true); }
     const fil=h===1?t('fila'):t('filas');
-    return ask({title:tn(it.name),sub:t('q_size',{w,h}),note,noteFrag,prompt:t('q_cells'),answer:n,options:areaOptions(w,h),good:t('q_good',{w,h,n}),
+    return ask({kind:'area',title:tn(it.name),sub:t('q_size',{w,h}),note,noteFrag,prompt:t('q_cells'),answer:n,options:areaOptions(w,h),good:t('q_good',{w,h,n}),
       hints:[t('h_rows1',{h,fil}),t('h_rows2',{h,fil,w,sum:Array(h).fill(w).join(' + ')})],draw:drawQFurn(it)}).then(()=>true); }
   const parts=it.parts, sum=parts.map(r=>r.w*r.h).join(' + '), ptxt=parts.map(r=>`${r.w} × ${r.h} = ${r.w*r.h}`).join(' · ');
-  return ask({title:tn(it.name),sub:t('q_shape',{s:it.shapeType}),note,noteFrag,prompt:t('q_cells'),answer:n,
+  return ask({kind:'shape',title:tn(it.name),sub:t('q_shape',{s:it.shapeType}),note,noteFrag,prompt:t('q_cells'),answer:n,
     options:makeOptions(n,[it.w*it.h,n+parts[1].w,n-parts[1].w,n+2,n-2,parts[0].w*parts[0].h,it.w+it.h]),good:t('q_goodsh',{sum,n}),
     hints:[t('h_sh1'),t('h_sh2',{parts:ptxt,sum:sum+' = ?'})],draw:drawQFurn(it)}).then(()=>true); }
 function askTruck(L){ const n=L.cells;
-  if(L.bays.length===1){ const [W,H]=L.bays[0]; return ask({title:tn(L.vn),sub:t('q_box',{w:W,h:H}),prompt:t('q_truck'),answer:n,options:areaOptions(W,H),good:t('q_truckgood',{eq:`${W} × ${H} = ${n}`}),
+  if(L.bays.length===1){ const [W,H]=L.bays[0]; return ask({kind:'truck',title:tn(L.vn),sub:t('q_box',{w:W,h:H}),prompt:t('q_truck'),answer:n,options:areaOptions(W,H),good:t('q_truckgood',{eq:`${W} × ${H} = ${n}`}),
       hints:[t('h_rows1',{h:H,fil:t('filas')}),t('h_rows2',{h:H,fil:t('filas'),w:W,sum:Array(H).fill(W).join(' + ')})],draw:drawQTruck(L,null)}); }
   const [a,b]=L.bays, x=a[0]*a[1], y=b[0]*b[1], as=`${a[0]} × ${a[1]}`, bs=`${b[0]} × ${b[1]}`;
-  return ask({title:tn(L.vn),sub:t('q_box2',{a:as,b:bs}),prompt:t('q_truck'),answer:n,options:makeOptions(n,[x,y,n-8,n+8,a[0]+a[1]+b[0]+b[1],x*2,n+10]),good:t('q_truckgood',{eq:`${x} + ${y} = ${n}`}),
+  return ask({kind:'truck',title:tn(L.vn),sub:t('q_box2',{a:as,b:bs}),prompt:t('q_truck'),answer:n,options:makeOptions(n,[x,y,n-8,n+8,a[0]+a[1]+b[0]+b[1],x*2,n+10]),good:t('q_truckgood',{eq:`${x} + ${y} = ${n}`}),
     hints:[t('h_t2',{a:as,b:bs,x,y}),t('h_t3',{x,y})],draw:drawQTruck(L,null)}); }
 
 /* ---------- escena de título ---------- */
@@ -131,7 +131,7 @@ function openHouses(li){ houseLevel=li; showScreen('scrHouses'); $('housesTitle'
     b.onclick=()=>{ AU.init(); AU.sfx('click'); fadeTo(()=>startLevel(li,k)); }; grid.appendChild(b); } focusFirst('scrHouses'); }
 
 /* ---------- flujo ---------- */
-function startLevel(li,k,seed,race){ G.race=!!race; G.err=0; G.broken=0; G.time=0; G.timing=false; Parts.clear(); Bub.clear(); G.paused=false; $('scrPause').hidden=true;
+function startLevel(li,k,seed,race){ G.race=!!race; G.qs={}; G.err=0; G.broken=0; G.time=0; G.timing=false; Parts.clear(); Bub.clear(); G.paused=false; $('scrPause').hidden=true;
   G.lvl=buildLevel(li,k,seed==null?Math.floor(Math.random()*1e9):seed);
   showScreen(null); $('scrResults').hidden=true; setScene('house'); }
 const stars=err=>err===0?3:err<=2?2:1;
@@ -148,8 +148,9 @@ function showResults(){ const lv=G.lvl, st=stars(G.err), score=scoreOf(lv,G.time
   $('scrResults').hidden=false; $('hud').hidden=true; $('helpBar').hidden=true;
   G.lastScore={score,lv:lv.li,stars:st,time:Math.round(G.time),err:G.err,house:lv.k,mode:G.mode};
   AU.sfx('cheer'); focusFirst('scrResults');
-  if(G.player){ const ini=G.player.ini, before=levelOpen(lv.li+1);
-    FAME.save(ini,lv.li,lv.k,score,st,G.mode).then(out=>{ G.player.rec=out.rec; fameMine=ini; const r=FAME.rankOf(ini)||1; toast(t('autosaved',{ini,total:out.rec.total,r}),4200);
+  if(G.player){ const before=levelOpen(lv.li+1);
+    FAME.save(G.player.rec,lv.li,lv.k,score,st,G.mode,G.qs,G.broken,G.time).then(out=>{ G.player.rec=out.rec; fameMine=out.rec.id; const r=FAME.rankOf(out.rec)||1;
+      toast(out.ok?t(out.rec.cls?'autosaved_cls':'autosaved',{ini:out.rec.ini,total:out.rec.total,r}):t('save_fail'),4200);
       if(!before&&lv.li+1<LEVELS.length&&levelOpen(lv.li+1)){ setTimeout(()=>{ toast(t('unlocked',{n:lv.li+2}),4000); AU.sfx('sparkle'); },1800); }
       $('btnNext').textContent=(lv.li+1<LEVELS.length&&levelOpen(lv.li+1))?t('next_level'):t('next_house'); }); } }
 function drawTrophy(){ const c=$('trophy').getContext('2d'); c.clearRect(0,0,32,32); const g=C.gold, gd=C.goldD;
@@ -168,54 +169,71 @@ function openCtrls(){ const dl=$('ctrlList'); dl.innerHTML=''; const sec=(k)=>{ 
   row('c_tab','c_tabd'); sec('c_pack'); row('c_drag','c_dragd'); row('c_kb','c_kbd'); sec('c_any'); row('c_menu','c_menud'); row('c_esc','c_escd'); row('c_num','c_numd');
   $('scrCtrls').hidden=false; setTimeout(()=>$('btnCtrlsOk').focus(),30); }
 
-/* ---------- jugadores: 3 letras = progreso + récords. Salón de la fama GLOBAL ---------- */
-const FAME={db:null,players:[],tried:false,ready:null,
+/* ---------- jugadores: 3 letras + código de clase = progreso y récords ----------
+   Todo vive en este navegador: localStorage 'queQuepa1' y una copia de la versión anterior en 'queQuepa1_bak'
+   (si la principal se estropea, se recupera la copia). Un jugador es «3 letras + clase» (id = CLASE_INI, o -_INI sin clase).
+   En un artifact de claude.ai con `db`, los jugadores se comparten además en la colección 'players'. */
+const SAVE_KEY='queQuepa1';
+const normCls=v=>String(v||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+function pid(ini,cls){ return (cls||'-')+'_'+ini; }
+function blankRec(ini,cls){ return {id:pid(ini,cls),ini,cls:cls||'',best:{},stars:{},done:{},hs:{},q:{},total:0,levels:0,starsTotal:0,bestLv:null,plays:0,broken:0,secs:0,created:Date.now(),at:0}; }
+function recalc(r){ r.total=Object.values(r.best).reduce((a,b)=>a+(+b||0),0); r.levels=Object.keys(r.best).length; r.starsTotal=Object.values(r.stars).reduce((a,b)=>a+(+b||0),0);
+  let bl=null,bv=-1; for(const [k,v] of Object.entries(r.best)) if(v>bv){ bv=v; bl=Number(k.slice(1)); } r.bestLv=bl; return r; }
+function normRec(r){ const o=Object.assign(blankRec(r.ini,r.cls),r); o.cls=o.cls||''; o.id=pid(o.ini,o.cls); for(const k of ['best','stars','done','hs','q']) if(!o[k]||typeof o[k]!=='object') o[k]={}; return recalc(o); }
+/* juntar dos copias del mismo jugador sin perder nada: de cada nivel y casa se queda lo mejor */
+function mergeRec(a,b){ const o=normRec(JSON.parse(JSON.stringify(b))); if(!a) return o; const r=normRec(JSON.parse(JSON.stringify(a)));
+  for(const k of ['best','stars','hs']) for(const [kk,v] of Object.entries(o[k])) r[k][kk]=Math.max(r[k][kk]||0,+v||0);
+  for(const [kk,v] of Object.entries(o.done)) if(Array.isArray(v)) r.done[kk]=[...new Set([...(r.done[kk]||[]),...v])].sort((x,y)=>x-y);
+  if((o.plays||0)>(r.plays||0)){ r.q=o.q; r.plays=o.plays; r.broken=o.broken; r.secs=o.secs; }
+  r.at=Math.max(r.at||0,o.at||0); r.created=Math.min(r.created||Date.now(),o.created||Date.now()); return recalc(r); }
+function readSave(k){ try{ const raw=localStorage.getItem(k); if(!raw) return null; const o=JSON.parse(raw); return o&&typeof o==='object'&&o.players?o:null; }catch(e){ return null; } }
+const DB=(()=>{ const main=readSave(SAVE_KEY), bak=readSave(SAVE_KEY+'_bak'), d=main||bak||{v:1,players:{},teachers:[],lastCls:''};
+  if(typeof d.players!=='object') d.players={}; if(!Array.isArray(d.teachers)) d.teachers=[]; d.teachers.forEach(tc=>{ if(!Array.isArray(tc.classes)) tc.classes=[]; });
+  if(!main&&!bak){ const old=lsGet('qq_players',{}); for(const r of Object.values(old||{})) if(r&&r.ini){ const n=normRec(Object.assign({},r,{cls:''})); d.players[n.id]=n; } } /* v4 → jugadores sin clase */
+  for(const [id,r] of Object.entries(d.players)){ if(!r||!r.ini){ delete d.players[id]; continue; } d.players[id]=normRec(r); }
+  return d; })();
+function saveDB(){ try{ DB.v=1; DB.ts=Date.now(); const js=JSON.stringify(DB), prev=localStorage.getItem(SAVE_KEY); if(prev&&prev!==js&&prev.length>20) localStorage.setItem(SAVE_KEY+'_bak',prev); localStorage.setItem(SAVE_KEY,js); return true; }catch(e){ return false; } }
+if(!readSave(SAVE_KEY)) saveDB();
+function qStat(kind,ok){ if(!kind) return; const q=G.qs||(G.qs={}); const s=q[kind]||(q[kind]={ok:0,bad:0}); s[ok?'ok':'bad']++; }
+
+const FAME={db:null,shared:[],ready:null,
   init(){ if(this.ready) return this.ready; this.ready=(async()=>{ try{ this.db=window.claude&&window.claude.use?await window.claude.use('db'):null; }catch(e){ this.db=null; }
-    if(this.db){ try{ this.db.collection('players').orderBy('total','desc').limit(300).onSnapshot(s=>{ this.players=s.docs.map(d=>d.data()); if(!$('scrFame').hidden) renderFame(); if(!$('teacherPanel').hidden) renderTeacher(); },()=>{ this.db=null; }); }catch(e){ this.db=null; } } })(); return this.ready; },
-  local(){ return lsGet('qq_players',{}); },
-  all(){ return (this.db?this.players:Object.values(this.local())).filter(p=>p&&p.ini).slice().sort((a,b)=>(b.total||0)-(a.total||0)); },
-  rankOf(ini){ const i=this.all().findIndex(p=>p.ini===ini); return i<0?null:i+1; },
-  blank(ini){ return {ini,best:{},stars:{},done:{},hs:{},total:0,levels:0,starsTotal:0,plays:0}; },
-  async load(ini){ await this.init(); let rec=null;
-    if(this.db){ try{ const snap=await this.db.collection('players').doc('p_'+ini).get(); if(snap.exists) rec=snap.data(); }catch(e){} }
-    if(!rec) rec=this.local()[ini]||null; return Object.assign(this.blank(ini),rec||{}); },
-  merge(cur,ini,li,k,score,st,mode){ const r=Object.assign(this.blank(ini),cur?JSON.parse(JSON.stringify(cur)):{}); r.ini=ini; const L='L'+li, old=r.best[L]||0, improved=score>old;
-    if(improved) r.best[L]=score; r.stars[L]=Math.max(r.stars[L]||0,st); const d=new Set(r.done[L]||[]); d.add(k); r.done[L]=[...d].sort((a,b)=>a-b); r.hs[li+'-'+k]=Math.max(r.hs[li+'-'+k]||0,st);
-    r.total=Object.values(r.best).reduce((a,b)=>a+b,0); r.levels=Object.keys(r.best).length; r.starsTotal=Object.values(r.stars).reduce((a,b)=>a+b,0);
-    let bl=null,bv=-1; for(const [kk,v] of Object.entries(r.best)) if(v>bv){ bv=v; bl=Number(kk.slice(1)); } r.bestLv=bl; r.plays=(r.plays||0)+1; r.mode=mode; r.at=Date.now(); return {rec:r,improved,old}; },
-  async save(ini,li,k,score,st,mode){ await this.init(); let out=null;
-    if(this.db){ try{ const ref=this.db.collection('players').doc('p_'+ini); const snap=await ref.get(); out=this.merge(snap.exists?snap.data():null,ini,li,k,score,st,mode); await ref.set(out.rec);
-        const i=this.players.findIndex(p=>p.ini===ini); if(i>=0) this.players[i]=out.rec; else this.players.push(out.rec); }catch(e){ out=null; this.db=null; } }
-    const L=this.local(); if(!out) out=this.merge(L[ini],ini,li,k,score,st,mode); L[ini]=out.rec; lsSet('qq_players',L);
-    return out; },
-  async remove(ini){ await this.init(); if(this.db){ try{ await this.db.collection('players').doc('p_'+ini).delete(); }catch(e){} this.players=this.players.filter(p=>p.ini!==ini); }
-    const L=this.local(); delete L[ini]; lsSet('qq_players',L); },
+    if(this.db){ try{ this.db.collection('players').orderBy('total','desc').limit(500).onSnapshot(s=>{ this.shared=s.docs.map(d=>d.data()).filter(p=>p&&p.ini); refreshFameViews(); },()=>{ this.db=null; }); }catch(e){ this.db=null; } } })(); return this.ready; },
+  all(){ const m=new Map(); for(const r of Object.values(DB.players)) m.set(r.id,r);
+    if(this.db) for(const r0 of this.shared){ const r=normRec(r0); m.set(r.id,m.has(r.id)?mergeRec(m.get(r.id),r):r); }
+    return [...m.values()].sort((a,b)=>(b.total||0)-(a.total||0)); },
+  inClass(cls){ return this.all().filter(p=>(p.cls||'')===(cls||'')); },
+  rankOf(rec){ const i=this.inClass(rec.cls).findIndex(p=>p.id===rec.id); return i<0?null:i+1; },
+  async load(ini,cls){ await this.init(); const id=pid(ini,cls); let rec=DB.players[id]||null;
+    if(this.db){ try{ const s=await this.db.collection('players').doc('p_'+id).get(); if(s.exists) rec=mergeRec(rec,s.data()); }catch(e){} }
+    return rec?normRec(rec):blankRec(ini,cls); },
+  async save(rec,li,k,score,st,mode,qs,broken,secs){ await this.init();
+    const r=normRec(JSON.parse(JSON.stringify(rec))), L='L'+li, old=r.best[L]||0;
+    if(score>old) r.best[L]=score; r.stars[L]=Math.max(r.stars[L]||0,st); const d=new Set(r.done[L]||[]); d.add(k); r.done[L]=[...d].sort((a,b)=>a-b); r.hs[li+'-'+k]=Math.max(r.hs[li+'-'+k]||0,st);
+    for(const [kk,v] of Object.entries(qs||{})){ const q=r.q[kk]||(r.q[kk]={ok:0,bad:0}); q.ok+=v.ok; q.bad+=v.bad; }
+    r.plays++; r.broken+=broken||0; r.secs+=Math.round(secs||0); r.mode=mode; r.at=Date.now(); recalc(r);
+    DB.players[r.id]=r; DB.lastCls=r.cls; const ok=saveDB();
+    if(this.db){ try{ await this.db.collection('players').doc('p_'+r.id).set(r); }catch(e){} }
+    return {rec:r,improved:score>old,old,ok}; },
+  async remove(id){ delete DB.players[id]; saveDB(); if(this.db){ try{ await this.db.collection('players').doc('p_'+id).delete(); }catch(e){} this.shared=this.shared.filter(p=>normRec(p).id!==id); } },
 };
-let fameMine=null;
+function refreshFameViews(){ if(!$('scrFame').hidden) renderFame(); if(!$('scrTeacher').hidden&&TVIEW==='panel') renderTeacher(); }
+let fameMine=null, fameTab='cls';
 function openFame(){ showScreen('scrFame'); FAME.init().then(renderFame); renderFame(); focusFirst('scrFame'); }
-function renderFame(){ const body=$('fameBody'); body.innerHTML=''; const top=FAME.all().slice(0,15);
-  top.forEach((e,i)=>{ const tr=document.createElement('tr'); if(fameMine&&e.ini===fameMine) tr.className='me';
+function renderFame(){ const body=$('fameBody'); body.innerHTML=''; const me=G.player&&G.player.rec, cls=me&&me.cls, tabs=$('fameTabs'); tabs.innerHTML='';
+  if(cls) for(const [k,lab] of [['cls',t('fame_cls',{c:clsLabel(cls)})],['all',t('fame_all')]]){ const b=document.createElement('button'); b.type='button'; b.textContent=lab; b.setAttribute('aria-pressed',String(fameTab===k)); b.onclick=()=>{ fameTab=k; AU.sfx('click'); renderFame(); }; tabs.appendChild(b); }
+  tabs.hidden=!cls; const byCls=cls&&fameTab==='cls', top=(byCls?FAME.inClass(cls):FAME.all()).slice(0,15);
+  top.forEach((e,i)=>{ const tr=document.createElement('tr'); if(fameMine&&e.id===fameMine) tr.className='me';
     const cells=[String(i+1),String(e.ini||'???').slice(0,3),String(e.total||0),`${e.levels||0}/${LEVELS.length}`,'★ '+(e.starsTotal||0),e.bestLv!=null&&LEVELS[e.bestLv]?`${e.bestLv+1} · ${tn(LEVELS[e.bestLv].vn)}`:'—'];
-    cells.forEach((v,j)=>{ const td=document.createElement('td'); td.textContent=v; if(j===1) td.className='ini'; if(j>=2) td.className='r'; tr.appendChild(td); }); body.appendChild(tr); });
+    cells.forEach((v,j)=>{ const td=document.createElement('td'); td.textContent=v; if(j===1){ td.className='ini'; if(!byCls&&e.cls){ const s=document.createElement('span'); s.className='clstag'; s.textContent=e.cls; td.appendChild(s); } } if(j>=2) td.className='r'; tr.appendChild(td); }); body.appendChild(tr); });
   $('fameNote').textContent=top.length?(FAME.db?t('fame_shared'):t('fame_local')):t('fame_empty'); }
 
-/* ---------- editor para maestros (contraseña) ---------- */
-let teacherOk=false;
-function openTeacher(){ $('scrTeacher').hidden=false; $('teacherPanel').hidden=!teacherOk; $('teacherLogin').hidden=teacherOk; $('passMsg').textContent=''; $('inPass').value=''; if(teacherOk){ renderTeacher(); focusFirst('scrTeacher'); } else setTimeout(()=>$('inPass').focus(),30); }
-function closeTeacher(){ $('scrTeacher').hidden=true; renderFame(); focusFirst('scrFame'); }
-function renderTeacher(){ const body=$('teacherBody'); body.innerHTML=''; $('btnUnlockAll').textContent=G.unlockAll?t('unlock_all_on'):t('unlock_all_off');
-  FAME.all().forEach(e=>{ const tr=document.createElement('tr'); const td1=document.createElement('td'); td1.className='ini'; td1.textContent=e.ini; const td2=document.createElement('td'); td2.className='r'; td2.textContent=e.total||0;
-    const td3=document.createElement('td'); td3.className='r'; td3.textContent=`${e.levels||0}/${LEVELS.length}`; const td4=document.createElement('td'); td4.className='r';
-    const b=document.createElement('button'); b.type='button'; b.className='btn pink sm'; b.textContent=t('del'); let armed=false;
-    b.onclick=async()=>{ if(!armed){ armed=true; b.textContent=t('del_sure'); AU.sfx('warn'); return; } b.disabled=true; await FAME.remove(e.ini); AU.sfx('crash'); toast(t('deleted',{ini:e.ini})); renderTeacher(); focusFirst('scrTeacher'); };
-    td4.appendChild(b); tr.append(td1,td2,td3,td4); body.appendChild(tr); });
-  if(!body.children.length){ const tr=document.createElement('tr'); const td=document.createElement('td'); td.colSpan=4; td.textContent=t('fame_empty'); tr.appendChild(td); body.appendChild(tr); } }
-
-/* ---------- entrada con 3 letras ---------- */
+/* ---------- entrada con 3 letras (+ código de clase opcional) ---------- */
 const INI_CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 const INI={ch:[0,0,0],pos:0};
+function loginInfo(msg,bad){ const el=$('loginInfo'); el.textContent=msg||''; el.style.color=bad?'var(--brick)':'var(--leaf)'; }
 function openLogin(){ const prev=lsGet('qq_ini','AAA'); INI.ch=[...String(prev).padEnd(3,'A')].slice(0,3).map(c=>Math.max(0,INI_CH.indexOf(c))); INI.pos=0;
-  $('loginInfo').textContent=G.mode==='coop'?t('login_team'):''; showScreen('scrLogin'); renderIni(); FAME.init(); }
+  $('inCls').value=DB.lastCls||''; loginInfo(G.mode==='coop'?t('login_team'):''); showScreen('scrLogin'); renderIni(); FAME.init(); }
 function renderIni(){ const box=$('iniSlots'); box.innerHTML=''; for(let i=0;i<3;i++){ const s=document.createElement('div'); s.className='slot'+(i===INI.pos?' on':'');
     const up=document.createElement('button'); up.type='button'; up.className='arr'; up.textContent='▲'; up.setAttribute('aria-label','▲'); up.tabIndex=-1; up.onclick=()=>{ INI.pos=i; iniStep(1); };
     const ch=document.createElement('div'); ch.className='ch'; ch.textContent=INI_CH[INI.ch[i]]; ch.onclick=()=>{ INI.pos=i; renderIni(); };
@@ -229,9 +247,11 @@ function loginKey(e){ const k=e.key; if(document.activeElement&&document.activeE
   else if(k.length===1&&INI_CH.includes(k.toUpperCase())){ INI.ch[INI.pos]=INI_CH.indexOf(k.toUpperCase()); INI.pos=Math.min(2,INI.pos+1); AU.sfx('tick'); renderIni(); }
   else if(k==='Backspace'){ INI.pos=Math.max(0,INI.pos-1); renderIni(); } else return false; e.preventDefault(); return true; }
 let loginBusy=false;
-async function loginGo(){ if(loginBusy) return; loginBusy=true; const ini=INI.ch.map(i=>INI_CH[i]).join(''); lsSet('qq_ini',ini); AU.sfx('good');
-  const rec=await FAME.load(ini); G.player={ini,rec}; fameMine=ini; const n=LEVELS.filter((L,i)=>levelOpen(i)).length;
-  $('loginInfo').textContent=rec.plays?t('login_back',{ini,n,p:rec.total||0}):t('login_new',{ini});
+async function loginGo(){ if(loginBusy) return; const raw=$('inCls').value, cls=normCls(raw);
+  if(raw.trim()&&cls.length!==4){ loginInfo(t('cls_bad'),true); AU.sfx('bad'); $('inCls').focus(); return; }
+  loginBusy=true; const ini=INI.ch.map(i=>INI_CH[i]).join(''); lsSet('qq_ini',ini); DB.lastCls=cls; saveDB(); AU.sfx('good');
+  const rec=await FAME.load(ini,cls); G.player={ini,rec}; fameMine=rec.id; fameTab='cls'; const n=LEVELS.filter((L,i)=>levelOpen(i)).length;
+  loginInfo((rec.plays?t('login_back',{ini,n,p:rec.total||0}):t('login_new',{ini}))+(cls?' · '+t('fame_cls',{c:clsLabel(cls)}):''));
   setTimeout(()=>{ loginBusy=false; openCrew(); },rec.plays?1300:900); }
 function levelOpen(li){ if(li===0||G.unlockAll) return true; const r=G.player&&G.player.rec; return !!r&&(r.done['L'+(li-1)]||[]).length>=3; }
 function housesDone(li){ const r=G.player&&G.player.rec; return r?(r.done['L'+li]||[]):[]; }
@@ -240,7 +260,7 @@ function housesDone(li){ const r=G.player&&G.player.rec; return r?(r.done['L'+li
 const FOCUSABLE='button:not([disabled]),input:not([type=hidden]),select,[tabindex="0"]';
 function visibleEls(root){ return [...root.querySelectorAll(FOCUSABLE)].filter(el=>el.offsetParent!==null&&!el.closest('[hidden]')&&el.tabIndex!==-1); }
 function focusFirst(id){ setTimeout(()=>{ const root=$(id); if(!root||root.hidden) return; const els=visibleEls(root); const pref=els.find(e=>e.hasAttribute('data-af'))||els.find(e=>e.classList.contains('green'))||els.find(e=>e.classList.contains('card')&&!e.disabled)||els[0]; if(pref) pref.focus({preventScroll:true}); },40); }
-function activeLayer(){ for(const id of ['scrTeacher','scrCtrls','scrPause','scrResults']) if(!$(id).hidden) return $(id); for(const id of SCREENS) if(!$(id).hidden) return $(id); return null; }
+function activeLayer(){ for(const id of ['scrTeacher','scrClass','scrCtrls','scrPause','scrResults']) if(!$(id).hidden) return $(id); for(const id of SCREENS) if(!$(id).hidden) return $(id); return null; }
 function spatialMove(root,dx,dy){ const els=visibleEls(root); if(!els.length) return; const cur=document.activeElement; if(!els.includes(cur)){ els[0].focus(); return; }
   const r0=cur.getBoundingClientRect(), c0={x:r0.left+r0.width/2,y:r0.top+r0.height/2}; let best=null,bd=1e9;
   for(const el of els){ if(el===cur) continue; const r=el.getBoundingClientRect(), c={x:r.left+r.width/2,y:r.top+r.height/2}; const vx=c.x-c0.x, vy=c.y-c0.y; const along=vx*dx+vy*dy; if(along<=4) continue;
