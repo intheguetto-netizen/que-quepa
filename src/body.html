@@ -1,0 +1,157 @@
+<div id="stage">
+  <canvas id="cv" width="480" height="288" aria-label="¡Que Quepa!"></canvas>
+  <div id="labels"></div>
+  <div id="bubbles"></div>
+
+  <div id="hud" hidden>
+    <div class="grp"><span id="hudLevel" class="chip"></span><span id="hudProg" class="chip"></span></div>
+    <div class="grp"><span id="hudRival" class="chip rival" hidden></span><span id="hudTime" class="chip"></span><span id="hudErr" class="chip"></span>
+      <button id="btnMusic" class="ibtn" type="button" aria-label="Música / Music">♪</button><button id="btnPause" class="ibtn" type="button" data-i18n="pause"></button></div>
+  </div>
+  <div id="floorTabs" hidden></div>
+  <div id="helpBar" hidden></div>
+  <div id="toast" class="chip" hidden></div>
+  <div id="packBar" hidden><button id="btnRotate" class="btn blue" type="button" data-i18n="rotate"></button></div>
+
+  <section id="scrTitle" class="screen">
+    <div class="lang"><button type="button" data-lang="es">ES</button><button type="button" data-lang="en">EN</button></div>
+    <h1 class="logo" data-i18n="logo">¡QUE QUEPA!</h1>
+    <p class="tag" data-i18n="title_sub"></p>
+    <div class="menu">
+      <button id="btn1p" data-af class="btn" type="button" data-i18n="m_1p"></button>
+      <button id="btnCoop" class="btn green" type="button" data-i18n="m_coop"></button>
+      <button id="btnRace" class="btn blue" type="button" data-i18n="m_race"></button>
+      <button id="btnFame" class="btn pink" type="button" data-i18n="m_fame"></button>
+    </div>
+    <p class="how" data-i18n="how"></p>
+  </section>
+
+  <section id="scrLogin" class="screen" hidden>
+    <div class="panel res" style="min-width:56cqw">
+      <h2 data-i18n="login_t"></h2>
+      <p class="cheer" data-i18n="login_help"></p>
+      <div id="iniSlots" class="initials"></div>
+      <p class="small" data-i18n="ini_help"></p>
+      <p id="loginInfo" class="cheer" style="min-height:1.3em;color:var(--leaf)"></p>
+      <div class="row" style="justify-content:center"><button id="btnLoginBack" class="btn ghost" type="button" data-i18n="back"></button><button id="btnLoginGo" data-af class="btn green" type="button" data-i18n="continue"></button></div>
+    </div>
+  </section>
+
+  <section id="scrCrew" class="screen" hidden>
+    <div class="hdr"><h2 data-i18n="crew_t"></h2><div class="row"><button id="btnCrewBack" class="btn ghost sm" type="button" data-i18n="back"></button><button id="btnCrewGo" data-af class="btn green" type="button" data-i18n="continue"></button></div></div>
+    <div id="crewCards" class="crew"></div>
+  </section>
+
+  <section id="scrLevels" class="screen" hidden>
+    <div class="hdr"><h2 data-i18n="levels_t"></h2><button id="btnLvBack" class="btn ghost sm" type="button" data-i18n="back"></button></div>
+    <div id="lvGrid" class="lvgrid"></div>
+  </section>
+
+  <section id="scrHouses" class="screen" hidden>
+    <div class="hdr"><div><h2 id="housesTitle"></h2><p id="housesInfo" class="small"></p></div><div class="row"><button id="btnHsRandom" class="btn blue sm" type="button" data-i18n="house_rand"></button><button id="btnHsBack" class="btn ghost sm" type="button" data-i18n="back"></button></div></div>
+    <div id="hsGrid" class="hsgrid"></div>
+  </section>
+
+  <section id="scrLobby" class="screen" hidden>
+    <div class="panel lobby">
+      <h2 data-i18n="race_t"></h2>
+      <p id="lobbyStatus" class="small"></p>
+      <div id="lobbyJoin" style="display:grid;gap:1.1cqw">
+        <div><label for="inNick" data-i18n="your_name"></label><input id="inNick" class="inp" maxlength="12" autocomplete="off"></div>
+        <div class="row"><button id="btnCreate" class="btn" type="button" data-i18n="create_room"></button><span class="small" data-i18n="or"></span>
+          <input id="inCode" class="inp" maxlength="4" placeholder="CODE" style="width:16cqw;text-transform:uppercase" autocomplete="off" aria-label="Code">
+          <button id="btnJoin" class="btn blue" type="button" data-i18n="join"></button></div>
+      </div>
+      <div id="lobbyRoom" hidden style="display:grid;gap:1cqw">
+        <p class="small" data-i18n="room_code"></p>
+        <p id="roomCode" class="code"></p>
+        <ul id="playerList"></ul>
+        <div id="hostCtl" class="row"><label for="selLv" style="margin:0" data-i18n="level"></label><select id="selLv" class="inp" style="width:auto"></select>
+          <button id="btnStartRace" class="btn green" type="button" data-i18n="start"></button></div>
+        <p id="guestWait" class="small" hidden data-i18n="guest_wait"></p>
+      </div>
+      <div class="row"><button id="btnLobbyBack" class="btn ghost" type="button" data-i18n="back"></button></div>
+    </div>
+  </section>
+
+  <section id="scrFame" class="screen" hidden>
+    <div class="panel famep">
+      <div class="hdr" style="width:auto"><h2 data-i18n="m_fame"></h2><div class="row"><button id="btnTeacher" class="btn blue sm" type="button" data-i18n="teacher"></button><button id="btnFameBack" class="btn ghost sm" type="button" data-i18n="back"></button></div></div>
+      <table class="fame"><thead><tr><th>#</th><th data-i18n="f_name"></th><th class="r" data-i18n="f_total"></th><th class="r" data-i18n="f_levels"></th><th class="r" data-i18n="f_stars"></th><th class="r" data-i18n="f_bestlv"></th></tr></thead><tbody id="fameBody"></tbody></table>
+      <p id="fameRules" class="small" data-i18n="fame_rules"></p>
+      <p id="fameNote" class="small"></p>
+    </div>
+  </section>
+
+  <section id="scrQuestion" class="modal" hidden>
+    <div class="panel qbox">
+      <canvas id="qcv" width="120" height="90"></canvas>
+      <div>
+        <h3 id="qTitle" class="qtitle"></h3>
+        <p id="qSub" class="qsub"></p>
+        <p id="qNote" class="qnote" hidden></p>
+        <p id="qPrompt" class="qprompt"></p>
+        <div id="qOpts" class="qopts"></div>
+        <p id="qHint" class="qhint"></p>
+        <p id="qFeedback" class="qfb"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="scrResults" class="modal" style="background:rgba(15,10,20,.3)" hidden>
+    <div id="resPanel" class="panel res">
+      <canvas id="trophy" width="32" height="32" hidden></canvas>
+      <h2 id="resTitle"></h2>
+      <p id="resCheer" class="cheer"></p>
+      <div id="resStars" class="bigstars stars"></div>
+      <p id="resRace" class="small" hidden></p>
+      <dl class="stats">
+        <dt data-i18n="f_score"></dt><dd id="resScore"></dd>
+        <dt data-i18n="f_time"></dt><dd id="resTime"></dd>
+        <dt data-i18n="errors"></dt><dd id="resErr"></dd>
+        <dt data-i18n="r_cells"></dt><dd id="resCells"></dd>
+        <dt data-i18n="r_broken"></dt><dd id="resBroken"></dd>
+      </dl>
+      <div class="row" style="justify-content:center">
+        <button id="btnNext" data-af class="btn green" type="button" data-i18n="next"></button>
+        <button id="btnRetry" class="btn blue" type="button" data-i18n="retry"></button>
+        <button id="btnResMenu" class="btn ghost" type="button" data-i18n="menu"></button>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="scrTeacher" class="modal" hidden>
+    <div class="panel famep" style="max-height:92%;overflow:auto">
+      <div class="hdr" style="width:auto"><h2 data-i18n="teacher_t"></h2><button id="btnTeacherClose" class="btn ghost sm" type="button" data-i18n="close"></button></div>
+      <form id="teacherLogin" class="row" autocomplete="off"><label for="inPass" class="small" data-i18n="pass"></label><input id="inPass" class="inp" type="password" inputmode="numeric" style="width:18cqw"><button id="btnPass" class="btn green sm" type="submit" data-i18n="enter"></button><span id="passMsg" class="small"></span></form>
+      <div id="teacherPanel" hidden style="display:grid;gap:1cqw">
+        <p class="small" data-i18n="teacher_help"></p>
+        <div class="row"><button id="btnUnlockAll" class="btn pink sm" type="button"></button></div>
+        <table class="fame"><thead><tr><th data-i18n="f_name"></th><th class="r" data-i18n="f_total"></th><th class="r" data-i18n="f_levels"></th><th></th></tr></thead><tbody id="teacherBody"></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="scrPause" class="modal" hidden>
+    <div class="panel pausep">
+      <h2 data-i18n="pause"></h2>
+      <button id="btnResume" data-af class="btn green" type="button" data-i18n="resume"></button>
+      <button id="btnCtrls" class="btn blue" type="button" data-i18n="controls"></button>
+      <button id="btnPMusic" class="btn ghost" type="button"></button>
+      <button id="btnPLang" class="btn ghost" type="button"></button>
+      <button id="btnPRestart" class="btn ghost" type="button" data-i18n="restart"></button>
+      <button id="btnPQuit" class="btn ghost" type="button" data-i18n="quit"></button>
+    </div>
+  </section>
+
+  <section id="scrCtrls" class="modal" hidden>
+    <div class="panel res" style="align-items:stretch;text-align:left">
+      <h2 data-i18n="controls"></h2>
+      <dl id="ctrlList" class="ctrls"></dl>
+      <button id="btnCtrlsOk" class="btn green" type="button" data-i18n="resume"></button>
+    </div>
+  </section>
+  <div id="countdown" hidden></div>
+</div>
+<p class="foot" data-i18n="foot"></p>
