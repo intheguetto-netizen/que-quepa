@@ -35,7 +35,7 @@ function netProgress(ph){ if(!G.race||!Net.named) return; const lv=G.lvl; if(ph)
 function rivalText(){ const rv=rival(); if(!rv) return t('t_rival_gone'); const p=rv.presence, n=cleanName(p.nick);
   if(p.done) return `${n}: ${t('ph_done')} ${fmtTime(p.t||0)}`; if(p.ph==='cargando') return `${n}: ${t('ph_load')} ${p.ld|0}/${p.tot|0}`; if(p.ph==='colocando') return `${n}: ${t('ph_place')} ${p.pl|0}/${p.cells|0}`; if(p.ph==='llegando') return `${n}: ${t('ph_arrive')}`; return `${n}: ${t('ph_room')}`; }
 function startRace(lv,k,seed){ showScreen(null); const cd=$('countdown'); let n=3; cd.textContent=n; cd.hidden=false; AU.init(); AU.sfx('tick');
-  const iv=setInterval(()=>{ n--; if(n>0){ cd.textContent=n; AU.sfx('tick'); } else { clearInterval(iv); cd.textContent=LANG==='en'?'GO!':'¡YA!'; AU.sfx('go'); setTimeout(()=>cd.hidden=true,600); startLevel(lv,k,seed,true); netProgress('llegando'); } },800); }
+  const iv=setInterval(()=>{ n--; if(n>0){ cd.textContent=n; AU.sfx('tick'); } else { clearInterval(iv); cd.textContent={es:'¡YA!',en:'GO!',zh:'開始！'}[LANG]; AU.sfx('go'); setTimeout(()=>cd.hidden=true,600); startLevel(lv,k,seed,true); netProgress('llegando'); } },800); }
 function updateRaceResult(){ const rv=rival(), el=$('resRace'), me=G.time; if(!rv){ el.textContent=t('t_rival_gone'); return; }
   const p=rv.presence, n=cleanName(p.nick);
   if(p.done&&p.t<me){ $('resTitle').textContent=t('r_lose',{n}); el.textContent=t('r_vs',{a:fmtTime(me),n,b:fmtTime(p.t)}); }
@@ -60,6 +60,8 @@ window.addEventListener('keydown',e=>{
   if(e.key==='Escape'){ e.preventDefault();
     if(!$('scrTeacher').hidden){ closeTeacher(); return; }
     if(!$('scrClass').hidden){ closeClass(); return; }
+    if(!$('scrOpts').hidden){ closeOpts(); return; }
+    if(!$('scrCredits').hidden){ closeCredits(); return; }
     if(!$('scrCtrls').hidden){ $('scrCtrls').hidden=true; focusFirst('scrPause'); return; }
     if(canPause()&&!QA){ togglePause(); return; }
     const L=activeLayer(); if(L&&ESC_BACK[L.id]&&$(ESC_BACK[L.id])) $(ESC_BACK[L.id]).click(); return; }
@@ -114,6 +116,8 @@ $('btnLoginBack').onclick=go(()=>showScreen('scrTitle'));
 $('btnTeacher').onclick=go(()=>openTeacher());
 $('btnTeacherClose').onclick=go(()=>closeTeacher());
 $('btnMyClass').onclick=go(()=>openClass());
+$('btnOpts').onclick=go(()=>openOpts()); $('btnPOpts').onclick=go(()=>openOpts()); $('btnOptsClose').onclick=go(()=>closeOpts());
+$('btnCredits').onclick=go(()=>openCredits()); $('btnCreditsClose').onclick=go(()=>closeCredits());
 $('btnClassClose').onclick=go(()=>closeClass());
 $('clsJoin').addEventListener('submit',e=>{ e.preventDefault(); joinClass(); });
 $('btnClsSend').onclick=()=>sendMine();
@@ -127,7 +131,7 @@ $('btnResume').onclick=go(()=>togglePause(false));
 $('btnCtrls').onclick=go(()=>openCtrls());
 $('btnCtrlsOk').onclick=go(()=>{ $('scrCtrls').hidden=true; });
 $('btnPMusic').onclick=()=>{ AU.init(); const on=AU.toggle(); $('btnMusic').classList.toggle('off',!on); updatePauseLabels(); };
-$('btnPLang').onclick=()=>{ setLang(LANG==='es'?'en':'es'); };
+$('btnPLang').onclick=()=>{ setLang(LANGS[(LANGS.indexOf(LANG)+1)%LANGS.length]); };
 $('btnPRestart').onclick=go(()=>{ const lv=G.lvl; togglePause(false); $('scrQuestion').hidden=true; G.modal=false; QA=null; fadeTo(()=>startLevel(lv.li,lv.k)); });
 $('btnPQuit').onclick=go(()=>{ togglePause(false); fadeTo(goMenu); });
 $('btnRotate').onclick=()=>{ const P=PackScene; if(P.sel) P.rotate(P.sel); else toast(t('t_tapfirst')); $('btnRotate').blur(); };
@@ -140,4 +144,4 @@ function frame(now){ const dt=Math.min(0.05,(now-last)/1000)*(window.__speed||1)
   if(FADE.dir===1){ FADE.a+=dt*3.2; if(FADE.a>=1){ FADE.a=1; FADE.dir=-1; const cb=FADE.cb; FADE.cb=null; try{ cb&&cb(); }catch(err){ console.error(err); } } } else if(FADE.dir===-1){ FADE.a-=dt*3.2; if(FADE.a<=0){ FADE.a=0; FADE.dir=0; } }
   if(FADE.a>0){ ctx.fillStyle='#0f0a14'; for(let y=0;y<VH;y+=4) for(let x=0;x<VW;x+=4){ if(((x/4+y/4*2)%5)/5<FADE.a) ctx.fillRect(x,y,4,4); } }
   Bub.update(G.paused?0:dt); updateHud(); requestAnimationFrame(frame); }
-applyLang(); setScene('title'); showScreen('scrTitle'); FAME.init(); requestAnimationFrame(frame);
+applyOpts(); applyLang(); setScene('title'); showScreen('scrTitle'); FAME.init(); requestAnimationFrame(frame);

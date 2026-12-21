@@ -17,7 +17,15 @@ with sync_playwright() as p:
     pg.goto(url); pg.wait_for_timeout(800)
     assert pg.is_visible('#scrTitle'), 'no se ve la pantalla de título'
     pg.click('[data-lang="en"]'); assert pg.title() == 'Make It Fit!', pg.title()
+    pg.click('[data-lang="zh"]'); assert pg.title() == '塞得落！', pg.title()
+    assert pg.inner_text('#btn1p') == '1 人遊戲', pg.inner_text('#btn1p')
+    missing = pg.evaluate("Object.keys(S).filter(k=>S[k].length<3||!S[k][2])"); assert not missing, f'faltan textos en chino: {missing}'
     pg.click('[data-lang="es"]'); assert pg.title() == '¡Que Quepa!', pg.title()
+    assert pg.evaluate("[...document.fonts].some(f=>f.family==='Pixelify Sans'&&f.status==='loaded')"), 'la fuente incrustada no carga'
+    pg.click('#btnOpts'); pg.click('#opt_cb'); pg.click('#opt_big')
+    assert pg.evaluate("document.body.classList.contains('cb')&&document.body.classList.contains('big')"), 'las opciones no se aplican'
+    pg.click('#opt_cb'); pg.click('#opt_big'); pg.keyboard.press('Escape'); assert pg.is_hidden('#scrOpts')
+    pg.click('#btnCredits'); assert 'CC BY-NC' in pg.inner_text('#scrCredits'); pg.click('#btnCreditsClose')
     pg.click('#btn1p'); pg.wait_for_timeout(300)
     assert pg.is_visible('#scrLogin'), 'no aparece la entrada con 3 letras'
     pg.keyboard.type('TST'); pg.click('#btnLoginGo'); pg.wait_for_selector('#scrCrew', state='visible', timeout=5000)
@@ -37,4 +45,4 @@ with sync_playwright() as p:
     b.close()
 srv.shutdown()
 if errors: print('ERRORES:', *errors, sep='\n  '); sys.exit(1)
-print('OK: título, idioma, 3 letras, equipo, niveles bloqueados, casa y pausa funcionan sin errores')
+print('OK: título, 3 idiomas, fuente, opciones, créditos, 3 letras, equipo, niveles bloqueados, casa y pausa funcionan sin errores')

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¡Que Quepa! · Make It Fit! — Para maestros / For teachers</title>
+<meta name="description" content="Guía para maestros de ¡Que Quepa! / Make It Fit!: estándares (3.MD.C.5–7, 3.OA.C.7, 4.MD.A.3), uso en clase, clases y privacidad.">
+<meta property="og:title" content="¡Que Quepa! · Make It Fit! — For teachers">
+<meta property="og:description" content="A free pixel-art game for area and multiplication (grades 3–4). Standards, classroom use and privacy.">
+<meta property="og:image" content="https://intheguetto-netizen.github.io/que-quepa/img/cover.png">
+<link rel="icon" href="img/icon-192.png">
+<style>
+:root{--bg:#1a1322;--panel:#2e2238;--hi:#47355a;--edge:#0f0a14;--ink:#f7ecd6;--dim:#c4b3cf;--sun:#ffd23f;--leaf:#7ccf5b;--sky:#a8dcef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC",sans-serif}
+main{max-width:900px;margin:0 auto;padding:24px 20px 60px}
+header{display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+h1{font-size:2rem;margin:.2em 0;color:var(--sun)} h2{color:var(--sun);margin-top:2em;border-bottom:3px solid var(--hi);padding-bottom:.2em} h3{color:var(--sky);margin-bottom:.3em}
+a{color:var(--sky)} .lead{font-size:1.15rem;color:var(--ink)}
+.cover{width:100%;border:4px solid var(--edge);outline:4px solid var(--hi);image-rendering:pixelated;margin:16px 0;display:block}
+.play{display:inline-block;background:var(--sun);color:var(--edge);font-weight:800;padding:.7em 1.4em;text-decoration:none;border:3px solid var(--edge);box-shadow:0 4px 0 var(--edge)}
+.langs button{font:inherit;font-weight:700;background:var(--panel);color:var(--dim);border:2px solid var(--edge);padding:.3em .8em;cursor:pointer}
+.langs button[aria-pressed=true]{background:var(--sun);color:var(--edge)}
+table{width:100%;border-collapse:collapse;margin:.6em 0} th,td{text-align:left;vertical-align:top;padding:.55em .6em;border-top:1px solid var(--hi)} th{color:var(--dim);font-weight:600}
+td:first-child{white-space:nowrap;font-weight:700;color:var(--sun)}
+.box{background:var(--panel);border:3px solid var(--edge);padding:1em 1.2em;margin:1em 0}
+ol li,ul li{margin:.3em 0} video{width:100%;border:4px solid var(--edge);margin-top:12px}
+footer{margin-top:3em;color:var(--dim);font-size:.9rem}
+[data-l]{display:none} body.es [data-l=es], body.en [data-l=en]{display:revert}
+</style>
+</head>
+<body class="es">
+<main>
+<header>
+  <div><h1>¡Que Quepa! · Make It Fit!</h1>
+    <p data-l="es" class="lead">Guía para maestros</p><p data-l="en" class="lead">Teacher guide</p></div>
+  <div class="langs"><button type="button" data-set="es" aria-pressed="true">Español</button> <button type="button" data-set="en" aria-pressed="false">English</button></div>
+</header>
+
+
+<video id="demo" controls preload="none" poster="img/cover.png" src="img/demo.mp4"></video>
+<p><a class="play" href="./"><span data-l="es">▶ Jugar ahora</span><span data-l="en">▶ Play now</span></a></p>
+
+<section data-l="es">
+<p class="lead">Juego gratuito en pixel art para practicar <b>área y multiplicación</b> (3.º–4.º de primaria). Un equipo de mudanzas recoge los muebles de casas con inquilinos muy raros: para llevarse cada mueble hay que calcular cuántas casillas ocupa. Después, todo tiene que caber en el camión, como un puzle.</p>
+<p>Funciona en el navegador de los Chromebook, sin instalar nada y sin cuentas. En español, inglés y chino (cantonés, caracteres tradicionales).</p>
+</section>
+<section data-l="en">
+<p class="lead">A free pixel-art game to practise <b>area and multiplication</b> (grades 3–4). A moving crew picks up furniture from houses with very odd tenants: to carry each piece out, students work out how many squares it covers. Then everything has to fit in the truck, like a puzzle.</p>
+<p>It runs in the Chromebook browser with nothing to install and no accounts. In Spanish, English and Chinese (Cantonese, traditional characters).</p>
+</section>
+
+
+<h2><span data-l="es">Estándares (Common Core / California)</span><span data-l="en">Standards (Common Core / California)</span></h2>
+<table>
+<tr><th>Std.</th><th><span data-l="es">Dónde aparece en el juego</span><span data-l="en">Where it shows up in the game</span></th></tr>
+<tr><td>3.MD.C.5, 3.MD.C.6</td><td><span data-l="es">Cada mueble se dibuja sobre una cuadrícula de casillas unidad: el área es el número de casillas que cubre.</span><span data-l="en">Every piece of furniture sits on a grid of unit squares: its area is the number of squares it covers.</span></td></tr>
+<tr><td>3.MD.C.7a</td><td><span data-l="es">Si fallan, la pista colorea las filas («3 filas de 4: 4 + 4 + 4»): el embaldosado lleva a la multiplicación.</span><span data-l="en">After a mistake, the hint colours the rows ("3 rows of 4: 4 + 4 + 4"): tiling leads to multiplication.</span></td></tr>
+<tr><td>3.MD.C.7b</td><td><span data-l="es">Área de rectángulos multiplicando los lados, en un contexto real: muebles y la caja del camión (de 4 × 3 a 12 × 8).</span><span data-l="en">Rectangle area by multiplying side lengths in a real context: furniture and the truck's cargo box (from 4 × 3 to 12 × 8).</span></td></tr>
+<tr><td>3.MD.C.7c</td><td><span data-l="es">El último camión tiene cabina y remolque de la misma altura: 8 × 8 + 7 × 8 = 15 × 8.</span><span data-l="en">The last truck has a cab and trailer of the same height: 8 × 8 + 7 × 8 = 15 × 8.</span></td></tr>
+<tr><td>3.MD.C.7d</td><td><span data-l="es">Muebles en forma de L y de T: se descomponen en rectángulos (la pista los colorea) y se suman sus áreas.</span><span data-l="en">L- and T-shaped furniture: decompose into rectangles (the hint colours them) and add their areas.</span></td></tr>
+<tr><td>3.OA.C.7</td><td><span data-l="es">Multiplicación con fluidez hasta 100 en cada pregunta.</span><span data-l="en">Fluent multiplication within 100 in every question.</span></td></tr>
+<tr><td>3.OA.D.8</td><td><span data-l="es">Problemas de dos pasos: «la furgoneta tiene 5 × 4 = 20 casillas y los muebles ocupan 18: ¿cuántas quedan libres?».</span><span data-l="en">Two-step problems: "the van has 5 × 4 = 20 squares and the furniture fills 18: how many are free?"</span></td></tr>
+<tr><td>4.MD.A.3</td><td><span data-l="es">Repaso para 4.º: aplicar la fórmula del área en situaciones reales.</span><span data-l="en">Review for grade 4: apply the area formula in real-world situations.</span></td></tr>
+<tr><td>MP1, MP7</td><td><span data-l="es">Encajar las piezas en el camión es razonamiento espacial: perseverar y buscar estructura (girar, probar, descomponer).</span><span data-l="en">Packing the truck is spatial reasoning: persevere and look for structure (rotate, try, decompose).</span></td></tr>
+</table>
+
+<h2><span data-l="es">Cómo usarlo en clase</span><span data-l="en">Using it in class</span></h2>
+<section data-l="es">
+<ul>
+<li><b>Sesiones de 20–30 minutos.</b> Cada casa dura de 2 a 8 minutos según el nivel. Hay 8 niveles; cada uno se abre al completar 3 casas del anterior.</li>
+<li><b>Por parejas:</b> el modo «2 jugadores · mismo teclado» funciona bien en un solo Chromebook.</li>
+<li><b>Reto:</b> en <i>Opciones → Escribir las respuestas</i> desaparecen las 4 opciones y hay que escribir el número.</li>
+<li><b>Accesibilidad:</b> colores para daltonismo, modo tranquilo (menos animaciones y destellos) y texto más grande. Todo se juega con ratón, teclado o pantalla táctil.</li>
+<li><b>Errores que ayudan:</b> los distractores incluyen el perímetro y «uno de más», así que un error dice mucho de lo que está pensando el alumno.</li>
+</ul>
+</section>
+<section data-l="en">
+<ul>
+<li><b>20–30 minute sessions.</b> Each house takes 2–8 minutes depending on the level. There are 8 levels; each opens after finishing 3 houses of the previous one.</li>
+<li><b>Pairs:</b> "2 players · same keyboard" works well on a single Chromebook.</li>
+<li><b>Challenge:</b> <i>Options → Type the answers</i> removes the 4 choices so students type the number.</li>
+<li><b>Accessibility:</b> colour-blind friendly colours, calm mode (fewer animations and flashes) and bigger text. Everything works with mouse, keyboard or touch.</li>
+<li><b>Useful mistakes:</b> the wrong options include the perimeter and "off by one row", so a mistake tells you a lot about a student's thinking.</li>
+</ul>
+</section>
+
+<h2><span data-l="es">Clases y seguimiento</span><span data-l="en">Classes and progress</span></h2>
+<div class="box" data-l="es"><ol>
+<li>En el juego, abre <b>Salón de la fama → Maestros</b> y crea tu cuenta (se guarda en ese ordenador).</li>
+<li>Crea una clase: te da un <b>código de 4 letras</b>.</li>
+<li>Cada alumno entra con sus <b>3 iniciales</b> y ese código. Al terminar, en <b>Mi clase</b> pulsa <b>Entregar mi progreso</b> y sube el archivo a una tarea de Google Classroom.</li>
+<li>Descarga los archivos y cárgalos en tu panel (varios a la vez). Verás puntos, niveles, estrellas y el <b>% de aciertos a la primera</b> en área de rectángulos, figuras en L/T y capacidad del camión. Puedes descargar un CSV.</li>
+</ol></div>
+<div class="box" data-l="en"><ol>
+<li>In the game, open <b>Hall of Fame → Teachers</b> and create your account (it is stored on that computer).</li>
+<li>Create a class: you get a <b>4-letter code</b>.</li>
+<li>Each student logs in with their <b>3 initials</b> and that code. When they finish, in <b>My class</b> they press <b>Hand in my progress</b> and upload the file to a Google Classroom assignment.</li>
+<li>Download those files and load them in your panel (several at once). You will see points, levels, stars and the <b>% right first time</b> for rectangle area, L/T shapes and truck capacity. You can download a CSV.</li>
+</ol></div>
+
+<h2><span data-l="es">Privacidad</span><span data-l="en">Privacy</span></h2>
+<section data-l="es"><ul>
+<li>No hay cuentas en la nube, ni registros, ni publicidad, ni analítica.</li>
+<li>Los alumnos solo escriben <b>3 letras</b> (sus iniciales): ningún dato personal.</li>
+<li>Todo se guarda en el navegador de cada Chromebook. El juego no envía datos a ningún servidor; la fuente va incluida, así que tampoco hace peticiones a terceros.</li>
+<li>El progreso solo sale del Chromebook cuando el alumno entrega su archivo por Google Classroom, dentro del entorno de la escuela.</li>
+<li>Las contraseñas de maestro se guardan cifradas (PBKDF2). Es una protección pensada para que los alumnos no entren al panel.</li>
+</ul></section>
+<section data-l="en"><ul>
+<li>No cloud accounts, sign-ups, ads or analytics.</li>
+<li>Students only type <b>3 letters</b> (their initials): no personal data.</li>
+<li>Everything is saved in each Chromebook's browser. The game sends no data to any server, and the font is built in, so it makes no third-party requests either.</li>
+<li>Progress only leaves the Chromebook when a student hands in their file through Google Classroom, inside the school's own environment.</li>
+<li>Teacher passwords are stored hashed (PBKDF2): protection meant to keep students out of the panel.</li>
+</ul></section>
+
+<footer>
+<p data-l="es">Creado por Xavi, maestro en San Francisco, con la ayuda de Claude (Anthropic). Licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">CC BY-NC 4.0</a>. Código: <a href="https://github.com/intheguetto-netizen/que-quepa">github.com/intheguetto-netizen/que-quepa</a>.</p>
+<p data-l="en">Made by Xavi, a teacher in San Francisco, with help from Claude (Anthropic). License <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Code: <a href="https://github.com/intheguetto-netizen/que-quepa">github.com/intheguetto-netizen/que-quepa</a>.</p>
+</footer>
+</main>
+<script>
+const setL=l=>{ document.body.className=l; const v=document.getElementById('demo'); const src=l==='en'?'img/demo-en.mp4':'img/demo.mp4'; if(!v.src.endsWith(src)) v.src=src; document.documentElement.lang=l; document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===l))); try{ localStorage.setItem('qq_lang',l); }catch(e){} };
+document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>setL(b.dataset.set));
+try{ const l=localStorage.getItem('qq_lang'); if(l==='en'||l==='es') setL(l); else if(!navigator.language.startsWith('es')) setL('en'); }catch(e){}
+</script>
+</body>
+</html>

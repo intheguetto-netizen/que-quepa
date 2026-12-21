@@ -97,7 +97,7 @@ const HouseScene={
   crack(g){ const it=g.item; if(it.broken) return; it.cracks=(it.cracks||0)+1; const a=g.anchor; AU.sfx('crack'); for(let i=0;i<6;i++) Parts.add({x:a.x+(Math.random()-0.5)*it.w*HC,y:a.y-22-Math.random()*it.h*HC,vx:(Math.random()-0.5)*40,vy:-20,life:0.6,col:'#ffffff',s:1,g:120,f:a.f});
     if(it.cracks>=3) this.breakItem(g); else Bub.add(t('b_crack')+` ${it.cracks}/3`,g.carriers[g.carriers.length-1],1.1,'loud'); },
   breakItem(g){ const it=g.item, a=g.anchor; it.broken=true; it.fragile=false; g.qte=null; const old=tn(it.name); it.origName=it.name;
-    it.name={es:'Trozos de '+it.name.es.charAt(0).toLowerCase()+it.name.es.slice(1),en:'Broken '+it.name.en.charAt(0).toLowerCase()+it.name.en.slice(1)}; it.id='trozos'; it.anim=false; it.beh=null; G.broken=(G.broken||0)+1;
+    it.name={es:'Trozos de '+it.name.es.charAt(0).toLowerCase()+it.name.es.slice(1),en:'Broken '+it.name.en.charAt(0).toLowerCase()+it.name.en.slice(1),zh:'打爛了的'+(it.name.zh||it.name.en)}; it.id='trozos'; it.anim=false; it.beh=null; G.broken=(G.broken||0)+1;
     AU.sfx('crash'); for(let i=0;i<30;i++) Parts.add({x:a.x+(Math.random()-0.5)*it.w*HC,y:a.y-22-Math.random()*it.h*HC,vx:(Math.random()-0.5)*120,vy:-40-Math.random()*60,life:0.9,col:pick(['#ffffff','#d8f2ff','#9fd3e8','#3f6fc0']),s:2,g:220,f:a.f});
     Bub.add(t('b_crash'),g.carriers[0],1.6,'loud'); toast(t('t_broken',{name:old,p:250}),3000); netProgress(); },
   // ------- acciones de teclado -------
@@ -249,10 +249,10 @@ const HouseScene={
     const ents=[]; for(const m of this.movers) if(!m.hidden&&m.f===vf&&!m.group) ents.push({y:m.y,m}); for(const g of this.groups) if(g.anchor.f===vf) ents.push({y:g.anchor.y,g});
     ents.sort((a,b)=>a.y-b.y);
     for(const e of ents){ if(e.m) this.drawMover(e.m); else { const g=e.g; g.carriers.slice().sort((a,b)=>a.y-b.y).forEach(c=>this.drawMover(c)); const it=g.item, w=it.w*HC, hh=it.h*HC, bob=g.carriers.some(c=>c.frame)?1:0;
-        const sh=g.qte?Math.round(Math.sin(NOW()*40)*2):0, ix=Math.round(g.anchor.x-w/2)+sh, iy=Math.round(g.anchor.y-22-hh+bob);
+        const sh=g.qte&&!OPT.calm?Math.round(Math.sin(NOW()*40)*2):0, ix=Math.round(g.anchor.x-w/2)+sh, iy=Math.round(g.anchor.y-22-hh+bob);
         ctx.fillStyle='rgba(0,0,0,0.18)'; ctx.fillRect(ix+3,iy+4,w,hh); drawPiece(ctx,it,ix,iy,HC); drawCracks(ctx,it,ix,iy,HC);
         if(it.fragile&&!it.broken){ for(let i=0;i<3;i++){ const px=ix+w/2-8+i*6, py=iy-7; R(ctx,px,py,4,5,C.ol); R(ctx,px+1,py+1,2,3,i<it.cracks?'#e8574b':'#bfe9ff'); } }
-        if(g.qte&&Math.floor(NOW()*8)%2){ const qx=ix+w/2, qy=iy-20; R(ctx,qx-3,qy,7,11,C.ol); R(ctx,qx-2,qy+1,5,6,'#ffd23f'); R(ctx,qx-2,qy+8,5,2,'#ffd23f'); } } }
+        if(g.qte&&(OPT.calm||Math.floor(NOW()*8)%2)){ const qx=ix+w/2, qy=iy-20; R(ctx,qx-3,qy,7,11,C.ol); R(ctx,qx-2,qy+1,5,6,'#ffd23f'); R(ctx,qx-2,qy+8,5,2,'#ffd23f'); } } }
     for(const p of [1,2]){ const m=PL[p].m; if(!m||m.f!==vf||m.hidden) continue; const bob=Math.round(Math.sin(NOW()*6));
       ctx.fillStyle=PCOL[p]; for(let i=-6;i<=6;i++){ const yy=Math.round(Math.sqrt(1-(i*i)/40)*2.4); ctx.fillRect(m.x+i,m.y+yy,1,1); ctx.fillRect(m.x+i,m.y-yy,1,1); }
       const ty=(m.group?m.group.anchor.y-24-m.group.item.h*HC:m.y-36)+bob; R(ctx,m.x-4,ty,9,7,C.ol); R(ctx,m.x-3,ty+1,7,5,PCOL[p]); ptext(ctx,String(p),m.x-1,ty+1,C.ol); R(ctx,m.x,ty+7,1,2,C.ol); }

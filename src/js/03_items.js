@@ -296,6 +296,7 @@ const KINDS=[
   [{es:'la mansión',en:'mansion'},{es:'el castillo',en:'castle'},{es:'el palacio',en:'palace'},{es:'la base secreta',en:'secret base'},{es:'el museo',en:'museum'}],
 ];
 function houseName(li,k){ const th=THEMES[houseTheme(li,k)], kinds=KINDS[Math.min(3,Math.floor(li/2))], kd=kinds[(k+li)%kinds.length];
+  if(LANG==='zh') return `${th.t.zh||th.t.en}的${kd.zh||kd.en}`;
   if(LANG==='en'){ const s=`${th.t.en}'s ${kd.en}`; return s.charAt(0).toUpperCase()+s.slice(1); }
   let ten=th.t.es; const de=ten.startsWith('el ')?'del '+ten.slice(3):'de '+ten; const s=`${kd.es} ${de}`; return s.charAt(0).toUpperCase()+s.slice(1); }
 const houseTheme=(li,k)=>(k*2+li*3+(li%2))%THEMES.length;

@@ -56,9 +56,9 @@ function rotP(p){ const H=p.h; p.cells=p.cells.map(([x,y])=>[H-1-y,x]); p.parts=
 function makePiece(entry,theme,rng,used){
   const parts=entry.parts, x0=Math.min(...parts.map(r=>r.x)), y0=Math.min(...parts.map(r=>r.y)), x1=Math.max(...parts.map(r=>r.x+r.w)), y1=Math.max(...parts.map(r=>r.y+r.h));
   const rel=parts.map(r=>({x:r.x-x0,y:r.y-y0,w:r.w,h:r.h})), cells=[]; for(const r of rel) for(let a=0;a<r.w;a++) for(let b=0;b<r.h;b++) cells.push([r.x+a,r.y+b]);
-  const p={uid:UID++,shaped:parts.length>1,cells,parts:rel,w:x1-x0,h:y1-y0,area:cells.length,col:pick(FABRICS,rng),seed:Math.floor(rng()*1000),state:'house',decoy:false};
+  const p={uid:UID++,sol:{x:x0,y:y0,k:cells.map(c=>c.join(':')).sort().join(',')},shaped:parts.length>1,cells,parts:rel,w:x1-x0,h:y1-y0,area:cells.length,col:pick(FABRICS,rng),seed:Math.floor(rng()*1000),state:'house',decoy:false};
   p.a=Math.min(p.w,p.h); p.b=Math.max(p.w,p.h);
-  if(p.shaped){ const gen=['sofaL','crateL','shelfL','pool','deskL','hedge','lab','kitchen']; let st=pick(theme.sh,rng); for(let i=0;i<6&&(used['st_'+st]||0)>=1;i++) st=rng()<0.5?pick(theme.sh,rng):pick(gen,rng); used['st_'+st]=(used['st_'+st]||0)+1; p.style=st; p.shapeType=entry.type; const nm=SHAPE_STYLES[p.style]; p.name={es:nm.es.replace('{s}',entry.type),en:nm.en.replace('{s}',entry.type)}; p.anim=p.style==='train'||p.style==='deskL'||(p.style==='pool'&&theme.id==='spa'); }
+  if(p.shaped){ const gen=['sofaL','crateL','shelfL','pool','deskL','hedge','lab','kitchen']; let st=pick(theme.sh,rng); for(let i=0;i<6&&(used['st_'+st]||0)>=1;i++) st=rng()<0.5?pick(theme.sh,rng):pick(gen,rng); used['st_'+st]=(used['st_'+st]||0)+1; p.style=st; p.shapeType=entry.type; const nm=SHAPE_STYLES[p.style]; p.name={es:nm.es.replace('{s}',entry.type),en:nm.en.replace('{s}',entry.type),zh:(nm.zh||nm.en).replace('{s}',entry.type)}; p.anim=p.style==='train'||p.style==='deskL'||(p.style==='pool'&&theme.id==='spa'); }
   else { const e=pickItem(p.a,p.b,theme.id,rng,used); used[e.id]=(used[e.id]||0)+1; p.id=e.id; p.name=e.n; p.beh=e.beh; p.anim=!!e.anim; p.fragile=!!e.fr; p.rare=e.r||null; }
   p.need=p.area<=4?1:p.area<=15?2:3;
   return p;
@@ -216,7 +216,7 @@ function makeRoof(lv){
 function buildLevel(li,k,seed){
   const L=LEVELS[li], theme=THEMES[houseTheme(li,k)], rng=mulberry32(seed), used={};
   const pieces=[], perBay=L.bays.length;
-  L.bays.forEach(([W,H])=>{ const nm=Math.round(L.L/perBay); const rects=genPartition(W,H,L,rng,L.P[0]+nm,L.P[1]+nm); const pool=mergeShapes(rects,nm,L,rng); for(const e of pool) pieces.push(makePiece(e,theme,rng,used)); });
+  L.bays.forEach(([W,H],bi)=>{ const nm=Math.round(L.L/perBay); const rects=genPartition(W,H,L,rng,L.P[0]+nm,L.P[1]+nm); const pool=mergeShapes(rects,nm,L,rng); for(const e of pool){ const pc=makePiece(e,theme,rng,used); pc.sol.bay=bi; pieces.push(pc); } });
   if(L.slack){ const cands=pieces.filter(p=>!p.shaped&&p.area<=L.slack); if(cands.length){ const r=pick(cands,rng); pieces.splice(pieces.indexOf(r),1); } }
   { const nFr=[1,1,2,2,2,3,3,3][li]; const FR=CAT.filter(e=>e.fr&&e.th==='*'); let made=pieces.filter(p=>p.fragile).length;
     for(const p of shuffle(pieces.filter(p=>!p.shaped&&!p.fragile),rng)){ if(made>=nFr) break; const opts=FR.filter(e=>p.a>=e.s[0]&&p.a<=e.s[1]&&p.b>=e.s[2]&&p.b<=e.s[3]); if(!opts.length) continue; const e=pick(opts,rng); p.id=e.id; p.name=e.n; p.beh=null; p.anim=false; p.fragile=true; p.rare=e.r||null; made++; } }

@@ -1,19 +1,19 @@
 # ¡Que Quepa! / Make It Fit! — contexto para Claude
 
-Juego educativo en pixel art (navegador, sin dependencias ni frameworks) para practicar **área y multiplicación** con una mudanza. Lo crea Xavi, maestro, para su clase. Habla con él en **español**; el juego es bilingüe ES/EN.
+Juego educativo en pixel art (navegador, sin dependencias ni frameworks) para practicar **área y multiplicación** con una mudanza. Lo crea Xavi, maestro, para su clase. Habla con él en **español**; el juego está en español, inglés y chino (cantonés, caracteres tradicionales).
 
 ## Cómo se trabaja
 - **Edita siempre en `src/`** y luego ejecuta `./build.sh`. `index.html` y `dist/artifact.html` se generan: no los edites a mano.
-- Después de cada cambio: `./build.sh && python3 tests/smoke.py && python3 tests/classes.py` (necesita `pip install playwright` y `playwright install chromium`; con otro Chrome: `CHROME=/usr/bin/google-chrome`).
+- Después de cada cambio: `./build.sh && python3 tests/smoke.py && python3 tests/classes.py` y, si tocas niveles, casas, mozos o el camión, `python3 tests/bot.py` (necesita `pip install playwright` y `playwright install chromium`; con otro Chrome: `CHROME=/usr/bin/google-chrome`).
 - `index.html` (en la raíz) es la página completa que sirve **GitHub Pages**. Hay que hacer commit de él después de construir.
 - `dist/artifact.html` es el mismo juego sin `<html>/<head>/<body>`, para publicarlo como **artifact de claude.ai** con las capabilities `db` y `room`.
 
 ## Estructura
 ```
 src/shell-top.html   doctype, meta y estilos base (solo para index.html)
-src/head.html        <title>, fuente Pixelify Sans (Google Fonts) y todo el CSS
+src/head.html        <title>, fuente Pixelify Sans incrustada (base64, SIL OFL; el juego no pide nada a Google) y todo el CSS (también .cb/.calm/.big/.zh)
 src/body.html        marcado: #stage (canvas 480×288 + capas HTML) y todas las pantallas/modales
-src/js/01_core.js    utilidades de píxel, fuente 3×5 (ptext), i18n (S, t(), tn(), applyLang), burbujas, partículas, toast, lsGet/lsSet
+src/js/01_core.js    utilidades de píxel, fuente 3×5 (ptext), i18n (S = [es,en,zh], t(), tn(), applyLang, LANGS), opciones OPT/applyOpts/OKC/BADC, burbujas, partículas, toast, lsGet/lsSet
 src/js/02_chars.js   personajes chibi 20×30 (pieles, peinados, colores, ropa, accesorios; poses)
 src/js/03_items.js   sprites de muebles (SPR), catálogo CAT, temas/inquilinos THEMES; AL FINAL: frágiles y rarezas
 src/js/04_vehicles.js vehículos VEH (furgoneta … mega camión + remolque), geometría abierta/cerrada
@@ -22,6 +22,7 @@ src/js/06_audio.js   9 pistas de música procedurales (WebAudio) + efectos (AU.s
 src/js/07_house.js   escena casa: llegada, mozos, coger/llevar/soltar, ayudantes, frágiles (QTE), teclado
 src/js/08_pack.js    escena camión: encajar piezas (ratón, táctil, cursores de teclado), rotación
 src/js/09_ui.js      preguntas, pantallas, resultados/puntos, guardado (DB, saveDB, FAME), salón de la fama con pestaña de clase, login de 3 letras + código de clase, navegación de menús con teclado, HUD
+src/js/09z_zh.js     chino (LANG='zh'): ZH_S (tercer elemento de cada S) y campo zh de catálogos, inquilinos, casas, vehículos, rarezas, ánimos
 src/js/09b_classes.js cuentas de maestro, clases, «Mi clase» del alumno, archivos de progreso (entregar/cargar), panel de maestros, CSV
 src/js/10_main.js    carrera online (Net, room), entrada de teclado/puntero, botones, bucle principal
 ```
@@ -53,6 +54,19 @@ Los archivos JS se concatenan en orden en un único `<script>` con `'use strict'
 ## Modo online
 - La carrera online (`Net`, 10_main.js) usa `window.claude.use('room')`; fuera de claude.ai se oculta el botón (`applyOnline`) y el pie usa `foot_web`.
 
+## Idiomas
+- `LANGS=['es','en','zh']`. Cada clave de `S` es `[es,en]` en 01_core.js y el chino se añade en 09z_zh.js (`ZH_S`): **toda clave nueva necesita las tres**. Catálogos con `{es,en,zh}`; `tn()` usa el inglés si falta.
+- Chino: caracteres tradicionales; instrucciones en chino escrito estándar, vocabulario de Hong Kong/Cantón (雪櫃, 梳化, 枱, 波波池…), bocadillos coloquiales cantoneses. Pendiente de revisión por un maestro cantonés.
+- Pixelify Sans no tiene caracteres chinos: van con la fuente del sistema (en Chromebook, Noto Sans CJK). Así dibuja Pixelify el «1» y la «E», no es un error.
+
+## Opciones (`OPT`, localStorage `qq_opts`; pantalla #scrOpts en el título y en la pausa)
+- `cb` colores para daltonismo (azul/naranja; `OKC()`/`BADC()`, y aspa blanca en las casillas donde no cabe una pieza), `calm` menos confeti, fuegos, temblores y parpadeos (por defecto si el sistema pide menos movimiento), `big` texto grande, `type` escribir las respuestas en vez de 4 botones.
+
+## Público
+- `maestros.html`: guía para maestros ES/EN (estándares, uso en clase, clases, privacidad) con el vídeo `img/demo.mp4` / `img/demo-en.mp4` (se graban con `tools/demo_video.py`).
+- `img/cover.png` (vista previa al compartir, og:image) e `img/icon-*.png`. Créditos en el juego (#scrCredits). Licencia CC BY-NC 4.0 (`LICENSE.md`).
+- Cada pieza guarda su sitio en la solución (`p.sol` = bahía, x, y, forma); lo usan `tests/bot.py` y el vídeo.
+
 ## Cuidado con
 - En GitHub Pages el código es público: las contraseñas de maestro van con hash y sal, pero todo vive en el navegador; es protección ligera pensada para alumnos.
 - Movimiento de mozos: pies ±3 px, `freeSpot` para escapar si quedan en un píxel bloqueado, deslizamiento en esquinas; la ruta por el bordillo solo si el segmento choca con el camión (`segHitsRect`). Cambiar esto puede volver a dejar mozos atascados: prueba todos los niveles en 1J y 2J.
@@ -61,4 +75,3 @@ Los archivos JS se concatenan en orden en un único `<script>` con `'use strict'
 
 ## Ideas pendientes
 - Salón de la fama compartido y carrera online también en GitHub Pages (necesitaría un servicio externo, p. ej. Firebase o Supabase).
-- Ampliar `tests/` con un bot de teclado que juegue niveles completos y detecte mozos atascados (existía en la versión anterior pero se perdió).

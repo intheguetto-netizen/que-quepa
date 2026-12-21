@@ -104,7 +104,7 @@ function vForgot(box){ const T=DB.teachers, sel=el('select',{className:'inp'},T.
     el('div',{className:'row'},tbtn('ghost',t('back'),()=>tGo('login')))); }
 
 const pct=q=>{ const n=q?q.ok+q.bad:0; return n?Math.round(q.ok/n*100)+'%':'—'; };
-const lastDay=ms=>ms?new Date(ms).toLocaleDateString(LANG==='en'?'en-US':'es-ES',{day:'numeric',month:'short'}):'—';
+const lastDay=ms=>ms?new Date(ms).toLocaleDateString({es:'es-ES',en:'en-US',zh:'zh-HK'}[LANG],{day:'numeric',month:'short'}):'—';
 function vPanel(box){ const me=curT(); if(!me&&!isAdm()){ TS=null; return vLogin(box); }
   const adm=isAdm(), cls=myClasses(), all=FAME.all();
   box.append(el('div',{className:'row tbar'},el('b',{},adm?t('t_admin'):t('t_hello',{n:me.name})),tbtn('ghost',t('t_logout'),()=>{ TS=null; tGo('login'); })));

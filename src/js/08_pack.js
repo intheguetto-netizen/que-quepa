@@ -58,7 +58,7 @@ const PackScene={
     else if(this.phase==='depart'){ this.v+=dt*240; this.dx-=this.v*dt; if(Math.random()<0.7) Parts.puff(g.x+this.lay.geo.len+2,this.lay.ty+this.lay.geo.wid-4,1,'#cfc7b8',1.4);
       if(g.x+this.lay.geo.len<-20){ this.phase='party'; this.t=0; this.startParty(); } }
     else if(this.phase==='party'){ if(this.crew) this.crew.forEach((m,i)=>{ m.ft+=dt; if(m.ft>0.25){ m.ft=0; m.frame=(m.frame+1)%2; m.jump=m.frame?3:0; } });
-      if(Math.random()<dt*(G.lvl.li===7?3:1.2)) Parts.firework(40+Math.random()*(VW-80),40+Math.random()*90);
+      if(Math.random()<dt*(G.lvl.li===7?3:1.2)*(OPT.calm?0.3:1)) Parts.firework(40+Math.random()*(VW-80),40+Math.random()*90);
       if(this.t>1.3&&!this.finished){ this.finished=true; showResults(); } }
   },
   startParty(){ const lv=G.lvl, n=lv.L.movers, rng=mulberry32(lv.seed+77); this.crew=[]; for(let i=0;i<n;i++){ const look=i===0?G.looks[0]:(i===1&&G.mode==='coop')?G.looks[1]:randomLook(rng); this.crew.push({look,x:VW/2-(n-1)*16+i*32,y:200,frame:i%2,ft:Math.random()*0.2,jump:0}); }
@@ -96,7 +96,9 @@ const PackScene={
       drawPiece(ctx,p,p.sx+ox,p.sy,cs); if(!p.shaped){ const lab=`${p.w}x${p.h}`; if(p.w*cs>=ptw(lab)+4) ptextO(ctx,lab,Math.round(p.sx+(p.w*cs-ptw(lab))/2),Math.round(p.sy+(p.h*cs-5)/2),'#ffffff'); } }
     if(this.sel&&!this.held(this.sel)&&this.phase==='play'){ const p=this.sel, on=Math.floor(NOW()*4)%2; outlineCells(ctx,p.cells,Math.round(p.sx),Math.round(p.sy),cs,on?'#ffffff':'#ffd23f',1); }
     for(const [key,d] of Object.entries(this.drags)){ if(!d||!d.moved) continue; const p=d.p, gh=d.ghost;
-      if(gh){ const B=g.bays[gh.bi]; ctx.fillStyle=gh.ok?'rgba(124,207,91,0.5)':'rgba(232,87,75,0.55)'; for(const [a,b] of p.cells) ctx.fillRect(B.x+(gh.gx+a)*cs,B.y+(gh.gy+b)*cs,cs,cs); outlineCells(ctx,p.cells,B.x+gh.gx*cs,B.y+gh.gy*cs,cs,gh.ok?'#7ccf5b':'#e8574b',0); }
+      if(gh){ const B=g.bays[gh.bi], col=gh.ok?OKC():BADC(); ctx.globalAlpha=0.55; ctx.fillStyle=col; for(const [a,b] of p.cells) ctx.fillRect(B.x+(gh.gx+a)*cs,B.y+(gh.gy+b)*cs,cs,cs); ctx.globalAlpha=1;
+        if(!gh.ok) for(const [a,b] of p.cells){ const x0=B.x+(gh.gx+a)*cs, y0=B.y+(gh.gy+b)*cs; line(ctx,x0+2,y0+2,x0+cs-3,y0+cs-3,'#ffffff'); line(ctx,x0+cs-3,y0+2,x0+2,y0+cs-3,'#ffffff'); }
+        outlineCells(ctx,p.cells,B.x+gh.gx*cs,B.y+gh.gy*cs,cs,col,0); }
       ctx.fillStyle='rgba(0,0,0,0.3)'; for(const [a,b] of p.cells) ctx.fillRect(Math.round(p.sx)+4+a*cs,Math.round(p.sy)+5+b*cs,cs,cs);
       drawPiece(ctx,p,p.sx,p.sy-2,cs); }
     for(const p of [1,2]){ const c=this.cur[p]; if(!c.on||this.phase!=='play') continue; const x=Math.round(c.x), y=Math.round(c.y), col=PCOL[p];
