@@ -19,6 +19,8 @@ Abre `index.html` en el navegador, o la versión publicada en GitHub Pages.
 - Español, inglés y chino (cantonés, caracteres tradicionales).
 - Opciones: colores para daltonismo, modo tranquilo, texto grande y «escribir las respuestas» (más difícil).
 - Sin conexiones externas: la fuente va incluida; nada sale del navegador.
+- Funciona sin internet una vez abierto (y se puede instalar en el Chromebook como app).
+- Guía para maestros en español, inglés y chino, con vídeo demo en cada idioma.
 
 ## Para maestros
 1. En **Salón de la fama → Maestros**, crea tu cuenta (se guarda en ese ordenador) y crea una clase: te da un código de 4 letras.

@@ -113,7 +113,7 @@ $('btnRetry').onclick=go(()=>{ const lv=G.lvl; $('scrResults').hidden=true; fade
 $('btnResMenu').onclick=go(()=>fadeTo(goMenu));
 $('btnLoginGo').onclick=()=>loginGo();
 $('btnLoginBack').onclick=go(()=>showScreen('scrTitle'));
-$('btnTeacher').onclick=go(()=>openTeacher());
+$('btnTeacher').onclick=go(()=>openTeacher()); $('btnTeachT').onclick=go(()=>openTeacher());
 $('btnTeacherClose').onclick=go(()=>closeTeacher());
 $('btnMyClass').onclick=go(()=>openClass());
 $('btnOpts').onclick=go(()=>openOpts()); $('btnPOpts').onclick=go(()=>openOpts()); $('btnOptsClose').onclick=go(()=>closeOpts());

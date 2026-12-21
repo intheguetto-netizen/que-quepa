@@ -144,7 +144,7 @@ const S={
   t_area:['Área ✓','Area ✓'], t_shape:['L y T ✓','L & T ✓'], t_truck:['Camión ✓','Truck ✓'], t_free:['Libres ✓','Free ✓'], t_last:['Último día','Last played'], t_games:['Partidas','Games'], t_minutes:['Minutos','Minutes'],
   t_pct_note:['✓ = preguntas acertadas a la primera: área de rectángulos, formas en L y T y capacidad del camión.','✓ = questions right first time: rectangle area, L and T shapes, and truck capacity.'],
   t_teachers:['Cuentas de maestro','Teacher accounts'], t_teacher_gone:['Cuenta de {n} borrada.','{n}\'s account deleted.'],
-  opts_t:['Opciones','Options','設定'], m_opts:['Opciones','Options','設定'], m_credits:['Créditos','Credits','製作人員'], m_teach:['Para maestros','For teachers','給老師'],
+  opts_t:['Opciones','Options','設定'], m_opts:['Opciones','Options','設定'], m_credits:['Créditos','Credits','製作人員'], m_teach:['Guía para maestros','Teacher guide','老師指南'], m_tpanel:['Panel de maestros','Teacher panel','老師面板'],
   o_on:['Sí','On','開'], o_off:['No','Off','關'],
   o_cb:['Colores para daltonismo','Colour-blind friendly','色盲友善顏色'], o_cbd:['Azul y naranja en vez de verde y rojo','Blue and orange instead of green and red','用藍色和橙色代替綠色和紅色'],
   o_calm:['Modo tranquilo','Calm mode','平靜模式'], o_calmd:['Menos animaciones, destellos y fuegos artificiales','Fewer animations, flashes and fireworks','減少動畫、閃光和煙花'],

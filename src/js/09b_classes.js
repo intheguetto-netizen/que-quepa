@@ -24,7 +24,12 @@ const dstr=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${St
 const rnd=n=>crypto.getRandomValues(new Uint32Array(1))[0]%n;
 
 /* ---------- archivos ---------- */
-function download(name,text,type){ const url=URL.createObjectURL(new Blob([text],{type})), a=document.createElement('a'); a.href=url; a.download=name; document.body.append(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },500); }
+/* en un artifact de claude.ai las descargas pasan por la capability `downloads` (el usuario confirma); en la web, enlace normal */
+let DLNS=null; const dlns=()=>DLNS||(DLNS=window.claude&&window.claude.use?Promise.resolve(window.claude.use('downloads')).catch(()=>null):Promise.resolve(null));
+async function download(name,text,type){ const d=await dlns();
+  if(d){ try{ await d.save({filename:name,data:text}); return true; }catch(e){ return false; } }
+  const url=URL.createObjectURL(new Blob([text],{type})), a=document.createElement('a'); a.href=url; a.download=name; document.body.append(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(url); a.remove(); },500); return true; }
+setTimeout(dlns,0);
 function playersFile(list,name){ const players=JSON.parse(JSON.stringify(list)); download(name,JSON.stringify({app:'que-quepa',v:1,date:dstr(new Date()),sig:sigOf(players),data:{players}},null,1),'application/json'); }
 /* devuelve nº de jugadores leídos, -1 si no es un archivo del juego, -2 si se ha retocado a mano */
 function readPlayersFile(o){ if(!o||o.app!=='que-quepa'||!o.data||!Array.isArray(o.data.players)) return -1; if(o.sig!==sigOf(o.data.players)) return -2; let n=0;
@@ -67,7 +72,7 @@ const tbtn=(cls,label,fn,type='button')=>el('button',{className:'btn sm '+cls,ty
 function armBtn(key,fn){ const b=tbtn('pink',TARM[key]?t('del_sure'):t('del'),async()=>{ if(!TARM[key]){ TARM[key]=1; b.textContent=t('del_sure'); AU.sfx('warn'); return; } delete TARM[key]; b.disabled=true; await fn(); AU.sfx('crash'); }); return b; }
 function tGo(v,msg){ TVIEW=v; if(msg!==undefined) TMSG=msg; renderTeacher(); }
 function openTeacher(){ $('scrTeacher').hidden=false; TVIEW=TS?'panel':'login'; TMSG=canCrypto()?null:[t('t_no_crypto'),false]; renderTeacher(); }
-function closeTeacher(){ $('scrTeacher').hidden=true; TS=null; TVIEW='login'; for(const k in TARM) delete TARM[k]; renderFame(); focusFirst('scrFame'); }
+function closeTeacher(){ $('scrTeacher').hidden=true; TS=null; TVIEW='login'; for(const k in TARM) delete TARM[k]; if(!$('scrFame').hidden){ renderFame(); focusFirst('scrFame'); } else focusFirst('scrTitle'); }
 function renderTeacher(){ const box=$('tBody'); box.innerHTML='';
   if(TMSG){ box.append(el('p',{className:'tmsg'+(TMSG[1]?'':' bad')},TMSG[0])); TMSG=null; }
   ({login:vLogin,adult:vAdult,create:vCreate,forgot:vForgot,panel:vPanel}[TVIEW]||vLogin)(box);

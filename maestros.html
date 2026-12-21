@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>¡Que Quepa! · Make It Fit! — Para maestros / For teachers</title>
+<title>¡Que Quepa! · Make It Fit! · 塞得落！ — Para maestros / For teachers / 老師指南</title>
 <meta name="description" content="Guía para maestros de ¡Que Quepa! / Make It Fit!: estándares (3.MD.C.5–7, 3.OA.C.7, 4.MD.A.3), uso en clase, clases y privacidad.">
 <meta property="og:title" content="¡Que Quepa! · Make It Fit! — For teachers">
 <meta property="og:description" content="A free pixel-art game for area and multiplication (grades 3–4). Standards, classroom use and privacy.">
@@ -26,20 +26,20 @@ td:first-child{white-space:nowrap;font-weight:700;color:var(--sun)}
 .box{background:var(--panel);border:3px solid var(--edge);padding:1em 1.2em;margin:1em 0}
 ol li,ul li{margin:.3em 0} video{width:100%;border:4px solid var(--edge);margin-top:12px}
 footer{margin-top:3em;color:var(--dim);font-size:.9rem}
-[data-l]{display:none} body.es [data-l=es], body.en [data-l=en]{display:revert}
+[data-l]{display:none} body.es [data-l=es], body.en [data-l=en], body.zh [data-l=zh]{display:revert}
 </style>
 </head>
 <body class="es">
 <main>
 <header>
-  <div><h1>¡Que Quepa! · Make It Fit!</h1>
-    <p data-l="es" class="lead">Guía para maestros</p><p data-l="en" class="lead">Teacher guide</p></div>
-  <div class="langs"><button type="button" data-set="es" aria-pressed="true">Español</button> <button type="button" data-set="en" aria-pressed="false">English</button></div>
+  <div><h1>¡Que Quepa! · Make It Fit! · <span lang="zh-HK">塞得落！</span></h1>
+    <p data-l="es" class="lead">Guía para maestros</p><p data-l="en" class="lead">Teacher guide</p><p data-l="zh" class="lead">老師指南</p></div>
+  <div class="langs"><button type="button" data-set="es" aria-pressed="true">Español</button> <button type="button" data-set="en" aria-pressed="false">English</button> <button type="button" data-set="zh" aria-pressed="false" lang="zh-HK">中文</button></div>
 </header>
 
 
 <video id="demo" controls preload="none" poster="img/cover.png" src="img/demo.mp4"></video>
-<p><a class="play" href="./"><span data-l="es">▶ Jugar ahora</span><span data-l="en">▶ Play now</span></a></p>
+<p><a class="play" href="./"><span data-l="es">▶ Jugar ahora</span><span data-l="en">▶ Play now</span><span data-l="zh">▶ 立即開始</span></a></p>
 
 <section data-l="es">
 <p class="lead">Juego gratuito en pixel art para practicar <b>área y multiplicación</b> (3.º–4.º de primaria). Un equipo de mudanzas recoge los muebles de casas con inquilinos muy raros: para llevarse cada mueble hay que calcular cuántas casillas ocupa. Después, todo tiene que caber en el camión, como un puzle.</p>
@@ -49,23 +49,27 @@ footer{margin-top:3em;color:var(--dim);font-size:.9rem}
 <p class="lead">A free pixel-art game to practise <b>area and multiplication</b> (grades 3–4). A moving crew picks up furniture from houses with very odd tenants: to carry each piece out, students work out how many squares it covers. Then everything has to fit in the truck, like a puzzle.</p>
 <p>It runs in the Chromebook browser with nothing to install and no accounts. In Spanish, English and Chinese (Cantonese, traditional characters).</p>
 </section>
+<section data-l="zh" lang="zh-HK">
+<p class="lead">免費的像素風格遊戲，讓學生練習<b>面積和乘數</b>（三至四年級）。一隊搬運工要從住着古怪住客的屋子裏搬走傢俬：每搬一件，學生都要計出它佔多少格。然後，所有東西都要像砌圖一樣放進貨車。</p>
+<p>在 Chromebook 的瀏覽器上就能玩，不用安裝，也不用帳戶。有西班牙文、英文和中文（廣東話，繁體字）。</p>
+</section>
 
 
-<h2><span data-l="es">Estándares (Common Core / California)</span><span data-l="en">Standards (Common Core / California)</span></h2>
+<h2><span data-l="es">Estándares (Common Core / California)</span><span data-l="en">Standards (Common Core / California)</span><span data-l="zh">課程標準（Common Core／加州）</span></h2>
 <table>
-<tr><th>Std.</th><th><span data-l="es">Dónde aparece en el juego</span><span data-l="en">Where it shows up in the game</span></th></tr>
-<tr><td>3.MD.C.5, 3.MD.C.6</td><td><span data-l="es">Cada mueble se dibuja sobre una cuadrícula de casillas unidad: el área es el número de casillas que cubre.</span><span data-l="en">Every piece of furniture sits on a grid of unit squares: its area is the number of squares it covers.</span></td></tr>
-<tr><td>3.MD.C.7a</td><td><span data-l="es">Si fallan, la pista colorea las filas («3 filas de 4: 4 + 4 + 4»): el embaldosado lleva a la multiplicación.</span><span data-l="en">After a mistake, the hint colours the rows ("3 rows of 4: 4 + 4 + 4"): tiling leads to multiplication.</span></td></tr>
-<tr><td>3.MD.C.7b</td><td><span data-l="es">Área de rectángulos multiplicando los lados, en un contexto real: muebles y la caja del camión (de 4 × 3 a 12 × 8).</span><span data-l="en">Rectangle area by multiplying side lengths in a real context: furniture and the truck's cargo box (from 4 × 3 to 12 × 8).</span></td></tr>
-<tr><td>3.MD.C.7c</td><td><span data-l="es">El último camión tiene cabina y remolque de la misma altura: 8 × 8 + 7 × 8 = 15 × 8.</span><span data-l="en">The last truck has a cab and trailer of the same height: 8 × 8 + 7 × 8 = 15 × 8.</span></td></tr>
-<tr><td>3.MD.C.7d</td><td><span data-l="es">Muebles en forma de L y de T: se descomponen en rectángulos (la pista los colorea) y se suman sus áreas.</span><span data-l="en">L- and T-shaped furniture: decompose into rectangles (the hint colours them) and add their areas.</span></td></tr>
-<tr><td>3.OA.C.7</td><td><span data-l="es">Multiplicación con fluidez hasta 100 en cada pregunta.</span><span data-l="en">Fluent multiplication within 100 in every question.</span></td></tr>
-<tr><td>3.OA.D.8</td><td><span data-l="es">Problemas de dos pasos: «la furgoneta tiene 5 × 4 = 20 casillas y los muebles ocupan 18: ¿cuántas quedan libres?».</span><span data-l="en">Two-step problems: "the van has 5 × 4 = 20 squares and the furniture fills 18: how many are free?"</span></td></tr>
-<tr><td>4.MD.A.3</td><td><span data-l="es">Repaso para 4.º: aplicar la fórmula del área en situaciones reales.</span><span data-l="en">Review for grade 4: apply the area formula in real-world situations.</span></td></tr>
-<tr><td>MP1, MP7</td><td><span data-l="es">Encajar las piezas en el camión es razonamiento espacial: perseverar y buscar estructura (girar, probar, descomponer).</span><span data-l="en">Packing the truck is spatial reasoning: persevere and look for structure (rotate, try, decompose).</span></td></tr>
+<tr><th>Std.</th><th><span data-l="es">Dónde aparece en el juego</span><span data-l="en">Where it shows up in the game</span><span data-l="zh">遊戲中的對應內容</span></th></tr>
+<tr><td>3.MD.C.5, 3.MD.C.6</td><td><span data-l="es">Cada mueble se dibuja sobre una cuadrícula de casillas unidad: el área es el número de casillas que cubre.</span><span data-l="en">Every piece of furniture sits on a grid of unit squares: its area is the number of squares it covers.</span><span data-l="zh">每件傢俬都畫在單位正方形的格網上：面積就是它覆蓋的格數。</span></td></tr>
+<tr><td>3.MD.C.7a</td><td><span data-l="es">Si fallan, la pista colorea las filas («3 filas de 4: 4 + 4 + 4»): el embaldosado lleva a la multiplicación.</span><span data-l="en">After a mistake, the hint colours the rows ("3 rows of 4: 4 + 4 + 4"): tiling leads to multiplication.</span><span data-l="zh">答錯後，提示會把每一行塗上顏色（「3 行，每行 4 格：4 + 4 + 4」）：由鋪滿格子引出乘法。</span></td></tr>
+<tr><td>3.MD.C.7b</td><td><span data-l="es">Área de rectángulos multiplicando los lados, en un contexto real: muebles y la caja del camión (de 4 × 3 a 12 × 8).</span><span data-l="en">Rectangle area by multiplying side lengths in a real context: furniture and the truck's cargo box (from 4 × 3 to 12 × 8).</span><span data-l="zh">在真實情境中用邊長相乘求長方形面積：傢俬和貨車的貨箱（由 4 × 3 到 12 × 8）。</span></td></tr>
+<tr><td>3.MD.C.7c</td><td><span data-l="es">El último camión tiene cabina y remolque de la misma altura: 8 × 8 + 7 × 8 = 15 × 8.</span><span data-l="en">The last truck has a cab and trailer of the same height: 8 × 8 + 7 × 8 = 15 × 8.</span><span data-l="zh">最後一架貨車的車頭和拖卡一樣高：8 × 8 + 7 × 8 = 15 × 8。</span></td></tr>
+<tr><td>3.MD.C.7d</td><td><span data-l="es">Muebles en forma de L y de T: se descomponen en rectángulos (la pista los colorea) y se suman sus áreas.</span><span data-l="en">L- and T-shaped furniture: decompose into rectangles (the hint colours them) and add their areas.</span><span data-l="zh">L 形和 T 形的傢俬：分拆成長方形（提示會塗上顏色），再把面積加起來。</span></td></tr>
+<tr><td>3.OA.C.7</td><td><span data-l="es">Multiplicación con fluidez hasta 100 en cada pregunta.</span><span data-l="en">Fluent multiplication within 100 in every question.</span><span data-l="zh">每條問題都要流暢地做 100 以內的乘法。</span></td></tr>
+<tr><td>3.OA.D.8</td><td><span data-l="es">Problemas de dos pasos: «la furgoneta tiene 5 × 4 = 20 casillas y los muebles ocupan 18: ¿cuántas quedan libres?».</span><span data-l="en">Two-step problems: "the van has 5 × 4 = 20 squares and the furniture fills 18: how many are free?"</span><span data-l="zh">兩步應用題：「客貨車有 5 × 4 = 20 格，傢俬佔了 18 格：還有多少格是空的？」</span></td></tr>
+<tr><td>4.MD.A.3</td><td><span data-l="es">Repaso para 4.º: aplicar la fórmula del área en situaciones reales.</span><span data-l="en">Review for grade 4: apply the area formula in real-world situations.</span><span data-l="zh">四年級溫習：在真實情境中應用面積公式。</span></td></tr>
+<tr><td>MP1, MP7</td><td><span data-l="es">Encajar las piezas en el camión es razonamiento espacial: perseverar y buscar estructura (girar, probar, descomponer).</span><span data-l="en">Packing the truck is spatial reasoning: persevere and look for structure (rotate, try, decompose).</span><span data-l="zh">把傢俬放進貨車是空間推理：堅持嘗試，找出結構（轉動、試放、分拆）。</span></td></tr>
 </table>
 
-<h2><span data-l="es">Cómo usarlo en clase</span><span data-l="en">Using it in class</span></h2>
+<h2><span data-l="es">Cómo usarlo en clase</span><span data-l="en">Using it in class</span><span data-l="zh">課堂上怎樣用</span></h2>
 <section data-l="es">
 <ul>
 <li><b>Sesiones de 20–30 minutos.</b> Cada casa dura de 2 a 8 minutos según el nivel. Hay 8 niveles; cada uno se abre al completar 3 casas del anterior.</li>
@@ -84,22 +88,37 @@ footer{margin-top:3em;color:var(--dim);font-size:.9rem}
 <li><b>Useful mistakes:</b> the wrong options include the perimeter and "off by one row", so a mistake tells you a lot about a student's thinking.</li>
 </ul>
 </section>
+<section data-l="zh" lang="zh-HK">
+<ul>
+<li><b>每節 20–30 分鐘。</b>每間屋視乎關卡需時 2 至 8 分鐘。共有 8 關；完成上一關的 3 間屋就會開下一關。</li>
+<li><b>兩人一組：</b>「2 人 · 同一個鍵盤」模式在一部 Chromebook 上就能玩。</li>
+<li><b>挑戰：</b>在<i>設定 → 自己輸入答案</i>，4 個選項會消失，學生要自己輸入數字。</li>
+<li><b>無障礙：</b>色盲友善顏色、平靜模式（減少動畫和閃光）和字體放大。滑鼠、鍵盤或觸控螢幕都可以玩。</li>
+<li><b>有用的錯誤：</b>錯誤選項包括周界和「多了一行」，所以學生答錯時，你能看出他們的想法。</li>
+</ul>
+</section>
 
-<h2><span data-l="es">Clases y seguimiento</span><span data-l="en">Classes and progress</span></h2>
+<h2><span data-l="es">Clases y seguimiento</span><span data-l="en">Classes and progress</span><span data-l="zh">班別和進度</span></h2>
 <div class="box" data-l="es"><ol>
-<li>En el juego, abre <b>Salón de la fama → Maestros</b> y crea tu cuenta (se guarda en ese ordenador).</li>
+<li>En la pantalla de título del juego, pulsa <b>Panel de maestros</b> (también está en <b>Salón de la fama → Maestros</b>) y crea tu cuenta (se guarda en ese ordenador).</li>
 <li>Crea una clase: te da un <b>código de 4 letras</b>.</li>
 <li>Cada alumno entra con sus <b>3 iniciales</b> y ese código. Al terminar, en <b>Mi clase</b> pulsa <b>Entregar mi progreso</b> y sube el archivo a una tarea de Google Classroom.</li>
 <li>Descarga los archivos y cárgalos en tu panel (varios a la vez). Verás puntos, niveles, estrellas y el <b>% de aciertos a la primera</b> en área de rectángulos, figuras en L/T y capacidad del camión. Puedes descargar un CSV.</li>
 </ol></div>
 <div class="box" data-l="en"><ol>
-<li>In the game, open <b>Hall of Fame → Teachers</b> and create your account (it is stored on that computer).</li>
+<li>On the game's title screen, press <b>Teacher panel</b> (it is also under <b>Hall of Fame → Teachers</b>) and create your account (it is stored on that computer).</li>
 <li>Create a class: you get a <b>4-letter code</b>.</li>
 <li>Each student logs in with their <b>3 initials</b> and that code. When they finish, in <b>My class</b> they press <b>Hand in my progress</b> and upload the file to a Google Classroom assignment.</li>
 <li>Download those files and load them in your panel (several at once). You will see points, levels, stars and the <b>% right first time</b> for rectangle area, L/T shapes and truck capacity. You can download a CSV.</li>
 </ol></div>
+<div class="box" data-l="zh" lang="zh-HK"><ol>
+<li>在遊戲的標題畫面按<b>老師面板</b>（也可以在<b>名人堂 → 老師</b>找到），建立你的帳戶（帳戶儲存在那部電腦）。</li>
+<li>建立一班：你會得到一個 <b>4 個字母的代碼</b>。</li>
+<li>每個學生用自己的 <b>3 個英文字母縮寫</b>和這個代碼登入。玩完後，在<b>我的班</b>按<b>交我的進度</b>，把檔案上載到 Google Classroom 的功課。</li>
+<li>下載這些檔案，在你的面板載入（可以一次揀幾個）。你會看到分數、關卡、星星，以及長方形面積、L／T 形和貨車容量的<b>第一次答對百分比</b>，也可以下載 CSV。</li>
+</ol></div>
 
-<h2><span data-l="es">Privacidad</span><span data-l="en">Privacy</span></h2>
+<h2><span data-l="es">Privacidad</span><span data-l="en">Privacy</span><span data-l="zh">私隱</span></h2>
 <section data-l="es"><ul>
 <li>No hay cuentas en la nube, ni registros, ni publicidad, ni analítica.</li>
 <li>Los alumnos solo escriben <b>3 letras</b> (sus iniciales): ningún dato personal.</li>
@@ -114,16 +133,24 @@ footer{margin-top:3em;color:var(--dim);font-size:.9rem}
 <li>Progress only leaves the Chromebook when a student hands in their file through Google Classroom, inside the school's own environment.</li>
 <li>Teacher passwords are stored hashed (PBKDF2): protection meant to keep students out of the panel.</li>
 </ul></section>
+<section data-l="zh" lang="zh-HK"><ul>
+<li>沒有雲端帳戶、不用登記、沒有廣告，也沒有數據分析。</li>
+<li>學生只輸入 <b>3 個字母</b>（姓名縮寫），不涉及任何個人資料。</li>
+<li>所有資料都儲存在每部 Chromebook 的瀏覽器。遊戲不會把資料傳送到任何伺服器；字型已內置，所以也不會連接第三方。</li>
+<li>只有當學生透過 Google Classroom 交檔案時，進度才會離開 Chromebook，而且仍在學校自己的環境內。</li>
+<li>老師密碼經過雜湊處理（PBKDF2）才儲存：目的是防止學生進入老師面板。</li>
+</ul></section>
 
 <footer>
 <p data-l="es">Creado por Xavi, maestro en San Francisco, con la ayuda de Claude (Anthropic). Licencia <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.es">CC BY-NC 4.0</a>. Código: <a href="https://github.com/intheguetto-netizen/que-quepa">github.com/intheguetto-netizen/que-quepa</a>.</p>
 <p data-l="en">Made by Xavi, a teacher in San Francisco, with help from Claude (Anthropic). License <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Code: <a href="https://github.com/intheguetto-netizen/que-quepa">github.com/intheguetto-netizen/que-quepa</a>.</p>
+<p data-l="zh" lang="zh-HK">由三藩市老師 Xavi 在 Claude（Anthropic）的幫助下製作。授權：<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>。程式碼：<a href="https://github.com/intheguetto-netizen/que-quepa">github.com/intheguetto-netizen/que-quepa</a>。中文版本有待校對，歡迎指正。</p>
 </footer>
 </main>
 <script>
-const setL=l=>{ document.body.className=l; const v=document.getElementById('demo'); const src=l==='en'?'img/demo-en.mp4':'img/demo.mp4'; if(!v.src.endsWith(src)) v.src=src; document.documentElement.lang=l; document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===l))); try{ localStorage.setItem('qq_lang',l); }catch(e){} };
+const setL=l=>{ document.body.className=l; const v=document.getElementById('demo'); const src={en:'img/demo-en.mp4',zh:'img/demo-zh.mp4'}[l]||'img/demo.mp4'; if(!v.src.endsWith(src)) v.src=src; document.documentElement.lang=l==='zh'?'zh-HK':l; document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.set===l))); try{ localStorage.setItem('qq_lang',l); }catch(e){} };
 document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>setL(b.dataset.set));
-try{ const l=localStorage.getItem('qq_lang'); if(l==='en'||l==='es') setL(l); else if(!navigator.language.startsWith('es')) setL('en'); }catch(e){}
+try{ const l=localStorage.getItem('qq_lang'); if(['es','en','zh'].includes(l)) setL(l); else if(navigator.language.startsWith('zh')) setL('zh'); else if(!navigator.language.startsWith('es')) setL('en'); }catch(e){}
 </script>
 </body>
 </html>

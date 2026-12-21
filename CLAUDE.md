@@ -40,6 +40,7 @@ Los archivos JS se concatenan en orden en un único `<script>` con `'use strict'
 - Todo en `localStorage['queQuepa1']` = `DB` `{v,players:{id:rec},teachers:[…],lastCls}`. `saveDB()` guarda antes la versión anterior en `queQuepa1_bak`; al cargar, si la principal está estropeada se usa la copia. Migra desde v4 (`qq_players` → jugadores sin clase).
 - Jugador: id `CLASE_INI` (sin clase: `-_INI`), con `best/stars/done/hs` por nivel y casa, `q` (aciertos a la primera por tipo de pregunta: `area`, `shape`, `truck`, `free`; los cuenta `qStat` desde `askNow` con `cfg.kind`), `plays`, `broken`, `secs`, `at`.
 - `mergeRec(a,b)` junta dos copias sin perder nada (lo mejor de cada nivel/casa; `q` y contadores de la que tenga más partidas). Se usa al cargar archivos y al cambiar de clase.
+- Descargas (`download()` en 09b): en el artifact de claude.ai van por la capability `downloads` (el usuario confirma); en la web, enlace normal. El artifact (slug 7c7fcdd4-7dae-49aa-9ccc-03ffd6f5482a) declara `db`, `room` y `downloads` y se actualiza subiendo `index.html`.
 - `FAME` lee/guarda jugadores; si existe `window.claude.use('db')` (artifact de claude.ai) los comparte además en la colección `players` (doc `p_<id>`). En **GitHub Pages** todo es local a cada navegador.
 - Otras claves: `qq_lang`, `qq_ini`, `qq_looks`, `qq_best2` (antigua).
 
@@ -63,7 +64,9 @@ Los archivos JS se concatenan en orden en un único `<script>` con `'use strict'
 - `cb` colores para daltonismo (azul/naranja; `OKC()`/`BADC()`, y aspa blanca en las casillas donde no cabe una pieza), `calm` menos confeti, fuegos, temblores y parpadeos (por defecto si el sistema pide menos movimiento), `big` texto grande, `type` escribir las respuestas en vez de 4 botones.
 
 ## Público
-- `maestros.html`: guía para maestros ES/EN (estándares, uso en clase, clases, privacidad) con el vídeo `img/demo.mp4` / `img/demo-en.mp4` (se graban con `tools/demo_video.py`).
+- `maestros.html`: guía para maestros ES/EN/中文 (estándares, uso en clase, clases, privacidad) con el vídeo de cada idioma: `img/demo.mp4`, `img/demo-en.mp4`, `img/demo-zh.mp4` (se graban con `tools/demo_video.py es|en|zh`).
+- Título: botones Opciones · Créditos · **Panel de maestros** (`btnTeachT`, abre el mismo panel que Salón de la fama → Maestros) · Guía para maestros (enlace a Pages).
+- Sin conexión: `sw.js` (primero la red y, si no hay, la copia guardada; los .mp4 no se guardan) + `manifest.webmanifest` (se puede instalar en el Chromebook). Solo se registra en la web, no en claude.ai. Si cambias la lista de archivos, sube `CACHE` de versión.
 - `img/cover.png` (vista previa al compartir, og:image) e `img/icon-*.png`. Créditos en el juego (#scrCredits). Licencia CC BY-NC 4.0 (`LICENSE.md`).
 - Cada pieza guarda su sitio en la solución (`p.sol` = bahía, x, y, forma); lo usan `tests/bot.py` y el vídeo.
 

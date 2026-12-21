@@ -1,0 +1,14 @@
+{
+  "name": "¡Que Quepa! · Make It Fit! · 塞得落！",
+  "short_name": "Que Quepa",
+  "description": "Juego de área y multiplicación · Area & multiplication game · 面積和乘數遊戲",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1a1322",
+  "theme_color": "#1a1322",
+  "icons": [
+    {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
